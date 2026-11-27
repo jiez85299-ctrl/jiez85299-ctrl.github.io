@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emily 英语 · 雅思 6.5</title>
+<meta name="description" content="Emily 的专属英语学习工具：冲雅思 6.5 保底、7.0 冲刺">
+<meta name="theme-color" content="#0B6655">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Emily 英语">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="appbar">
+<div>
+<span class="brandMark" aria-hidden="true">ə</span>
+<span class="brandName">Emily 英语</span>
+</div>
+<span class="goalChip">雅思 6.5 保底 · 7.0 冲刺</span>
+</header>
+
+<main id="main">
+<section class="tabPanel" id="panel-home" data-panel="home">
+<section class="card hero">
+<h1>今天也要稳稳走</h1>
+<p>目标：雅思 6.5 保底 · 7.0 冲刺</p>
+<p>Emily，记录你的累计指导学习进度</p>
+<div class="progress" aria-label="累计指导学习进度"><div id="hoursBar"></div></div>
+<p id="hoursText" aria-live="polite"></p>
+<small>锚点：A2 ≈ 雅思 3.5–4.0 · B1 ≈ 4.5–5.5 · B2 ≈ 5.5–6.5 · C1 ≈ 7.0+。你现在约 A2，到 6.5 约需再 350–400 学时，每天 1 小时约一年——不赶路，稳稳走。</small>
+</section>
+
+<section id="sec-roadmap" class="card" aria-labelledby="roadmapTitle">
+<h2 id="roadmapTitle">雅思路线图</h2>
+<div class="stageRow">
+<span class="stageDot" aria-hidden="true"></span>
+<div class="stage cur" aria-current="step">
+<h3>阶段一 · 地基 <span class="band">（雅思约 4.5–5.0）</span></h3>
+<span class="fnTag">你在这里</span>
+<p>新概念 1–2 册 + 音标、跟读、基础词块</p>
+<p>本页下方『地基』分区就是这一阶段的全部材料</p>
+</div>
+</div>
+<div class="stageRow">
+<span class="stageDot" aria-hidden="true"></span>
+<div class="stage">
+<h3>阶段二 · 核心 <span class="band">（5.5–6.5）</span></h3>
+<p>雅思词块、口语题库、写作句型为主体</p>
+<p>听力：阶段二开启——雅思听力 Section 1–4 结构与题型（本工具暂不做听力题库，先用分级短文磨耳朵）</p>
+</div>
+</div>
+<div class="stageRow">
+<span class="stageDot" aria-hidden="true"></span>
+<div class="stage">
+<h3>阶段三 · 冲刺 <span class="band">（6.5–7.0）</span></h3>
+<p>写作整篇演练 + 全真题型模拟 + 口语 Part 2/3 串练</p>
+</div>
+</div>
+</section>
+
+<section id="today" class="card" aria-labelledby="todayTitle">
+<h2 id="todayTitle">今日闭环（60 分钟）</h2>
+<ol class="steps">
+<li class="step-card">
+<h3>SRS 词块复习（含雅思词块）· 10 分钟</h3>
+<span id="st-srs" role="status">待完成</span>
+<a class="button" href="#sec-srs">去复习</a>
+</li>
+<li class="step-card">
+<h3>输入（听+读）· 25 分钟</h3>
+<span id="st-input" role="status">待完成</span>
+<a class="button" href="#sec-input">去听读</a>
+</li>
+<li class="step-card">
+<h3>输出（说+录）· 15 分钟</h3>
+<span id="st-output" role="status">待完成</span>
+<a class="button" href="#sec-output">去表达</a>
+</li>
+<li class="step-card">
+<h3>语言聚焦 · 10 分钟</h3>
+<span id="st-focus" role="status">待完成</span>
+<a class="button" href="#sec-shadow">去练习</a>
+<p><small>跟读与单点语法隔日交替</small></p>
+</li>
+</ol>
+</section>
+
+<p class="footNote">地基打牢 → 雅思词块、口语、写作三线并进 · 不承诺分数，只走稳每一步</p>
+</section>
+
+<section class="tabPanel" id="panel-shadow" data-panel="shadow" hidden>
+<section id="sec-input" class="card" aria-labelledby="inputTitle">
+<h2 id="inputTitle">阶段一 · 地基 | 输入 · 分级听读</h2>
+<p>材料要大致全懂，读+听同步</p>
+<h3>新概念第一册（地基材料之一，服务于雅思长线）</h3>
+<div id="nceList"></div>
+<h3>分级短文</h3>
+<div id="passageList"></div>
+<div id="passageReader" aria-label="短文阅读区"></div>
+</section>
+
+<section id="sec-shadow" class="card" aria-labelledby="shadowTitle">
+<h2 id="shadowTitle">阶段一 · 地基 | 逐句跟读</h2>
+<p>流利度 + 语言聚焦：先听清，再模仿，逐步说顺。</p>
+<label for="tagFilter">按发音标签筛选</label>
+<select id="tagFilter">
+<option value="">全部标签</option>
+<option value="final">词尾 -s/-ed</option>
+<option value="linking">连读弱读</option>
+<option value="vowel">长短元音</option>
+<option value="th">/θ ð/</option>
+</select>
+<div id="sentenceList" aria-label="跟读句子列表"></div>
+<div id="shadowBox" aria-label="当前句练习区">
+<p id="shEn" lang="en"></p>
+<p id="shIpa" aria-label="音标"></p>
+<p id="shNote" aria-label="连读与语调提示"></p>
+<p id="shCn" aria-label="中文释义"></p>
+<div class="controls" role="group" aria-label="原声与录音">
+<button id="shPlay1" type="button">听原声 1.0</button>
+<button id="shPlay07" type="button">慢速 0.7</button>
+<button id="shRecBtn" type="button">录我的跟读</button>
+<button id="shPlayMine" type="button" disabled>听我的</button>
+</div>
+<div class="controls" role="group" aria-label="跟读自评">
+<button id="shSmooth" type="button">标：顺了</button>
+<button id="shAwkward" type="button">标：还别扭</button>
+</div>
+<span id="shStatus" role="status"></span>
+</div>
+</section>
+
+<section id="sec-fluency" class="card" aria-labelledby="fluencyTitle">
+<h2 id="fluencyTitle">流利度 · 限时复述</h2>
+<p>选熟悉的内容，保持意思完整，练习更顺畅地表达。</p>
+<label for="fluSelect">熟悉的句子 / 短文</label>
+<select id="fluSelect"></select>
+<div class="controls" role="group" aria-label="复述计时控制">
+<button id="fluStart" type="button">开始计时</button>
+<button id="fluStop" type="button" disabled>说完，停</button>
+</div>
+<p id="fluInfo" aria-live="polite"></p>
+</section>
+
+<section id="sec-ipa" class="card" aria-labelledby="ipaTitle">
+<h2 id="ipaTitle">阶段一 · 地基 | 44 音标（BBC 顺序）</h2>
+<div id="ipaGrid" aria-label="音标分组"></div>
+</section>
+
+<section id="sec-grammar" class="card" aria-labelledby="grammarTitle">
+<h2 id="grammarTitle">阶段一 · 地基 | 单点语法</h2>
+<p>一次只攻一个点。</p>
+<div id="grammarCards"></div>
+</section>
+</section>
+
+<section class="tabPanel" id="panel-chunks" data-panel="chunks" hidden>
+<section id="sec-srs" class="card" aria-labelledby="srsTitle">
+<h2 id="srsTitle">词块复习</h2>
+<p id="srsStats" aria-live="polite"></p>
+<div id="srsCard" aria-label="当前词块卡片"></div>
+<div id="srsBtns" aria-label="词块复习操作"></div>
+<h3>手动加卡</h3>
+<label for="newChunk">词块</label>
+<input id="newChunk" type="text" placeholder="例如：a cup of tea" lang="en" autocomplete="off">
+<label for="newChunkEx">例句</label>
+<input id="newChunkEx" type="text" placeholder="例如：I'd like a cup of tea." lang="en" autocomplete="off">
+<button id="addChunkBtn" type="button">加入 SRS</button>
+</section>
+
+<section id="sec-isrs" class="card" aria-labelledby="iSrsTitle">
+<h2 id="iSrsTitle">阶段二 · 核心 | 雅思词块 SRS</h2>
+<p>学术高频词块 + 8 大话题词块包，共 48 张，与地基词块分开复习、分开计数。</p>
+<p id="iSrsStats" aria-live="polite"></p>
+<div id="iSrsCard" aria-label="当前雅思词块卡片"></div>
+<div id="iSrsBtns" aria-label="雅思词块复习操作"></div>
+</section>
+</section>
+
+<section class="tabPanel" id="panel-speaking" data-panel="speaking" hidden>
+<section id="sec-speaking" class="card" aria-labelledby="speakingTitle">
+<h2 id="speakingTitle">阶段二 · 核心 | 口语题库</h2>
+<p>Part 1 练反应、Part 2 练成段表达、Part 3 练深入讨论。</p>
+<h3>Part 1 高频题（每题 2 句 6.5–7 分档范文，可跟读）</h3>
+<div id="p1List"></div>
+<h3>Part 2 话题卡（1 分钟准备 + 2 分钟讲述，可录音回放）</h3>
+<div id="p2List"></div>
+<h3>Part 3 示例（深入讨论，不给范文，自己组织）</h3>
+<div id="p3List"></div>
+</section>
+
+<section id="sec-output" class="card" aria-labelledby="outputTitle">
+<h2 id="outputTitle">输出 · 说出来</h2>
+<div id="outputTask" aria-label="今日输出任务"></div>
+<div class="controls" role="group" aria-label="输出录音控制">
+<button id="outRecBtn" type="button">开始录音</button>
+<button id="outPlayBtn" type="button" disabled>回放我的录音</button>
+<span id="outRecState" role="status"></span>
+</div>
+<label for="outSelf">说完后自评</label>
+<select id="outSelf">
+<option value="stuck">还卡</option>
+<option value="complete">能说下来</option>
+<option value="smooth">说得顺</option>
+</select>
+<label for="stuckInput">卡住的词块</label>
+<input id="stuckInput" type="text" placeholder="记下刚才想说却卡住的词块" autocomplete="off">
+<button id="stuckAddBtn" type="button">记下来并加入 SRS</button>
+<h3>错误清单（只抓 1–3 个）</h3>
+<ul id="errorList" aria-label="当前错误清单"></ul>
+<label for="errInput">这次想修正的一个错误</label>
+<input id="errInput" type="text" placeholder="例如：第三人称单数漏了 -s" autocomplete="off">
+<button id="errAddBtn" type="button">加到错误清单（最多3个）</button>
+</section>
+</section>
+
+<section class="tabPanel" id="panel-writing" data-panel="writing" hidden>
+<section id="sec-writing" class="card" aria-labelledby="writingTitle">
+<h2 id="writingTitle">阶段二 · 核心 | 写作句型库</h2>
+<p>先把句型说顺，再往作文里搬。</p>
+<div id="writingList"></div>
+<h3>衔接词速查</h3>
+<div id="linkerTable"></div>
+</section>
+</section>
+</main>
+
+<nav class="tabbar" aria-label="主导航">
+<button type="button" class="tabBtn active" data-tab="home" aria-selected="true">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 10 12 3l9 7"></path>
+<path d="M5 9v12h5v-7h4v7h5V9"></path>
+</svg>
+<span class="tabLabel">首页</span>
+</button>
+<button type="button" class="tabBtn" data-tab="shadow" aria-selected="false">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 14v-3a8 8 0 0 1 16 0v3"></path>
+<rect x="3" y="12" width="4" height="8" rx="2"></rect>
+<rect x="17" y="12" width="4" height="8" rx="2"></rect>
+</svg>
+<span class="tabLabel">跟读</span>
+</button>
+<button type="button" class="tabBtn" data-tab="chunks" aria-selected="false">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"></path>
+<rect x="3" y="7" width="14" height="14" rx="2"></rect>
+<path d="M7 12h6M7 16h4"></path>
+</svg>
+<span class="tabLabel">词块</span>
+</button>
+<button type="button" class="tabBtn" data-tab="speaking" aria-selected="false">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="9" y="2" width="6" height="12" rx="3"></rect>
+<path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"></path>
+</svg>
+<span class="tabLabel">口语</span>
+</button>
+<button type="button" class="tabBtn" data-tab="writing" aria-selected="false">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m15 5 4 4M4 20l5-1L20 8a2.8 2.8 0 0 0-4-4L5 15l-1 5Z"></path>
+<path d="M13 21h8"></path>
+</svg>
+<span class="tabLabel">写作</span>
+</button>
+</nav>
+
+<script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script src="audio_map.js"></script>
+<script src="app.js"></script>
+<script src="tabs.js"></script>
+</body>
+</html>
