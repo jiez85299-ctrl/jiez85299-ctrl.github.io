@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Emily 专属的 Anki 式单词卡，面向雅思 6.5–7.0，每天一点点，记牢每一个词。">
+  <title>我的单词卡</title>
+  <style>
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: #1e293b;
+  background: #f3f6fb;
+  font-synthesis: none;
+  line-height: 1.6;
+  --primary: #2563eb;
+  --muted: #64748b;
+  --border: #dce4ef;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 12px 32px;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+
+header.card,
+section.card,
+.card {
+  min-width: 0;
+  margin-bottom: 16px;
+  padding: 20px;
+  border: 1px solid #e4eaf3;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 5px 20px rgb(30 41 59 / 4%);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: 1.65rem;
+  line-height: 1.3;
+}
+
+h2 {
+  margin-bottom: 16px;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+h3 {
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+small,
+.muted,
+.hint {
+  color: var(--muted);
+}
+
+a {
+  color: #1d4ed8;
+  text-underline-offset: 3px;
+}
+
+button,
+input,
+select,
+.button {
+  font: inherit;
+}
+
+button,
+.button {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #fff;
+  background: var(--primary);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms ease, box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+button:active,
+.button:active {
+  transform: translateY(1px);
+}
+
+button.secondary,
+.button.secondary {
+  border-color: var(--border);
+  color: #334155;
+  background: #f1f5f9;
+}
+
+button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+:where(a, button, input, select, [tabindex]):focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0 0 14px;
+  padding: 11px 12px;
+  border: 1px solid #bcc9da;
+  border-radius: 10px;
+  color: #1e293b;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+input::placeholder {
+  color: #78869b;
+  opacity: 1;
+}
+
+input:disabled,
+select:disabled {
+  color: var(--muted);
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+
+form > button,
+form > .button {
+  width: 100%;
+}
+
+.progress {
+  width: 100%;
+  height: 12px;
+  margin: 12px 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e6edf6;
+}
+
+#masterBar {
+  width: 0;
+  max-width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #16a34a;
+  transition: width 260ms ease;
+}
+
+#cardBox {
+  display: flex;
+  min-height: 260px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  margin: 18px 0;
+  padding: 28px 18px;
+  border: 1px solid #ccdaf4;
+  border-radius: 20px;
+  background: #f4f8ff;
+  box-shadow: 0 6px 18px rgb(37 99 235 / 6%);
+  text-align: center;
+}
+
+#cardBox .word,
+#cardBox .front-word,
+#cardBox .front .term {
+  margin: 0 0 10px;
+  color: #132b50;
+  font-size: clamp(32px, 9vw, 48px);
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+#cardBox .front {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+#cardBox .phonetic,
+#cardBox .ipa {
+  display: block;
+  margin: 8px 0 16px;
+  color: #667085;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+#cardBox .back,
+#cardBox .meaning,
+#cardBox .definition {
+  color: #28384f;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.9;
+  text-align: left;
+}
+
+#cardBox .back {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #d9e3f3;
+}
+
+#cardBox .example {
+  margin-top: 14px;
+  color: #596b82;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: left;
+}
+
+#cardBox > button,
+#cardBox > .button {
+  align-self: center;
+  margin-top: 18px;
+}
+
+#gradeBox {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+#gradeBox button {
+  flex: 1 1 64px;
+  min-width: 64px;
+  min-height: 68px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 6px;
+  border: 1px solid var(--grade-border, #cbd5e1);
+  color: var(--grade-text, #334155);
+  background: var(--grade-bg, #f1f5f9);
+  font-size: 15px;
+}
+
+#gradeBox button:nth-child(1),
+#gradeBox button.again,
+#gradeBox button[data-grade="again"] {
+  --grade-text: #a51d29;
+  --grade-bg: #fff0f1;
+  --grade-border: #f3b9bf;
+}
+
+#gradeBox button:nth-child(2),
+#gradeBox button.hard,
+#gradeBox button[data-grade="hard"] {
+  --grade-text: #9a420b;
+  --grade-bg: #fff5e9;
+  --grade-border: #efc391;
+}
+
+#gradeBox button:nth-child(3),
+#gradeBox button.good,
+#gradeBox button[data-grade="good"] {
+  --grade-text: #166534;
+  --grade-bg: #ecf9f0;
+  --grade-border: #a3d8b3;
+}
+
+#gradeBox button:nth-child(4),
+#gradeBox button.easy,
+#gradeBox button[data-grade="easy"] {
+  --grade-text: #1e40af;
+  --grade-bg: #edf4ff;
+  --grade-border: #afc8f3;
+}
+
+#gradeBox .iv {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+#browseList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.word-row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 14px 10px;
+  border: 0;
+  border-bottom: 1px solid #e5eaf2;
+  border-radius: 8px;
+  color: inherit;
+  background: transparent;
+  font-weight: 400;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.word-row:last-child {
+  border-bottom-color: transparent;
+}
+
+.word-row .word {
+  color: #1e293b;
+  font-weight: 650;
+}
+
+.word-row .meaning,
+.word-row .meta {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.word-row.due {
+  box-shadow: inset 3px 0 #d97706;
+  background: #fffbeb;
+}
+
+.due:not(.word-row) {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #92400e;
+  background: #fef3c7;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.deck-bar {
+  width: 100%;
+  height: 8px;
+  margin: 8px 0 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e6edf6;
+}
+
+.deck-bar > * {
+  display: block;
+  width: 0;
+  max-width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #3b82f6;
+  transition: width 260ms ease;
+}
+
+progress.deck-bar {
+  display: block;
+  border: 0;
+  appearance: none;
+  accent-color: #3b82f6;
+}
+
+progress.deck-bar::-webkit-progress-bar {
+  border-radius: 999px;
+  background: #e6edf6;
+}
+
+progress.deck-bar::-webkit-progress-value {
+  border-radius: 999px;
+  background: #3b82f6;
+}
+
+progress.deck-bar::-moz-progress-bar {
+  border-radius: 999px;
+  background: #3b82f6;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (hover: hover) {
+  button:not(:disabled):hover,
+  .button:not([aria-disabled="true"]):hover {
+    box-shadow: 0 3px 10px rgb(30 41 59 / 15%);
+  }
+
+  .word-row:hover {
+    background-color: #eef4ff;
+  }
+}
+
+@media (min-width: 600px) {
+  body {
+    padding: 28px 20px 48px;
+  }
+
+  header.card,
+  section.card,
+  .card {
+    padding: 26px;
+  }
+
+  #cardBox {
+    min-height: 300px;
+    padding: 36px 30px;
+  }
+
+  #gradeBox {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+  /* --- App 化改版：底部分页导航 + 学习引导 --- */
+  body { padding-bottom: 76px; }
+  #pageNav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    display: flex; background: #ffffff; border-top: 1px solid var(--border, #dbe3ee);
+    box-shadow: 0 -4px 16px rgba(15, 40, 80, .08);
+  }
+  #pageNav button {
+    flex: 1; border: 0; border-radius: 0; background: transparent; color: #64748b;
+    font-size: 15px; font-weight: 600; padding: 14px 0 calc(14px + env(safe-area-inset-bottom));
+  }
+  #pageNav button.active { color: var(--primary, #0f766e); background: #f0fdfa; }
+  .howto {
+    background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px;
+    padding: 12px 14px; font-size: 14px; line-height: 1.9; color: #334155; margin: 10px 0;
+  }
+  .card-front h2 { font-size: 36px; margin: 14px 0 6px; }
+  #startBtn { width: 100%; font-size: 18px; padding: 16px; margin-top: 12px; }
+  .think-hint { color: #64748b; font-size: 14px; margin-top: 10px; }
+
+  /* --- 质感改版：深绿 + 暖纸 + 金色点缀 --- */
+  :root { --primary: #14685a; --border: #e5e9e0; color: #22312a; }
+  body {
+    background: linear-gradient(180deg, #f8f7f2 0%, #eef1ea 100%);
+    background-attachment: fixed;
+  }
+  header.card {
+    background: linear-gradient(135deg, #0b4a3e 0%, #14685a 58%, #1b8266 100%);
+    color: #fff; border: none;
+    box-shadow: 0 14px 34px rgb(11 74 62 / 28%);
+    padding: 24px 22px;
+  }
+  header.card h1 { color: #fff; font-size: 1.8rem; letter-spacing: .5px; margin-bottom: 4px; }
+  header.card p { color: rgb(255 255 255 / 78%); margin-bottom: 4px; }
+  header.card #todayStats { color: #fff; font-weight: 700; font-size: 1.02rem; margin-top: 10px; }
+  header.card .progress { background: rgb(255 255 255 / 22%); border-radius: 99px; height: 10px; overflow: hidden; margin-top: 8px; }
+  header.card #masterBar { background: linear-gradient(90deg, #f2c14e, #ee8f3a); height: 100%; border-radius: 99px; }
+  header.card #masterText { color: rgb(255 255 255 / 65%); font-size: .82rem; line-height: 1.7; }
+  section.card {
+    border: 1px solid #e7eae0; border-radius: 20px;
+    box-shadow: 0 10px 30px rgb(31 50 40 / 7%); padding: 22px 20px;
+  }
+  section.card h2 { font-size: 1.25rem; letter-spacing: .3px; }
+  #studyStats { color: var(--muted); font-weight: 600; font-size: .98rem; }
+  .howto { background: #fbf9f3; border: 1px solid #eee3c8; border-left: 4px solid #d9a441; border-radius: 12px; }
+  .card-front { text-align: center; padding: 26px 0 6px; animation: fadeUp .25s ease; }
+  .card-front h2 { font-size: 44px; font-weight: 800; letter-spacing: .5px; color: #1d2b24; margin: 10px 0 4px; }
+  .card-front p { color: var(--muted); font-size: 1.05rem; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  button[data-action="speak"] {
+    background: #e7f4ee; color: #14685a; border: 1px solid #cbe7da; border-radius: 99px;
+    padding: 8px 18px; font-weight: 700; min-height: 40px;
+  }
+  button[data-action="reveal"] {
+    width: 100%; margin-top: 14px; background: #fff; color: #14685a;
+    border: 1.5px solid #14685a; border-radius: 14px; font-weight: 700; padding: 13px;
+  }
+  #cardBox hr { border: none; border-top: 1px dashed #d9ded2; margin: 18px 0; }
+  #startBtn {
+    background: linear-gradient(135deg, #14685a, #1b8266); border: none; border-radius: 16px;
+    box-shadow: 0 10px 22px rgb(20 104 90 / 32%); letter-spacing: 1px;
+  }
+  #gradeBox { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+  #gradeBox[hidden] { display: none; }
+  #gradeBox button { border-radius: 14px; padding: 12px 2px; font-weight: 800; font-size: 15px; line-height: 1.35; border: 1px solid; display: block; }
+  #gradeBox button small { font-weight: 500; font-size: 11px; opacity: .75; }
+  #gradeBox button[data-grade="1"] { background: #fdeeee; color: #b3352c; border-color: #f2c1bd; }
+  #gradeBox button[data-grade="3"] { background: #fdf4e2; color: #96600a; border-color: #ecd9ac; }
+  #gradeBox button[data-grade="4"] { background: #e7f4ec; color: #146c43; border-color: #bfe0cd; }
+  #gradeBox button[data-grade="5"] { background: #e9effc; color: #1d4fa1; border-color: #c2d4f4; }
+  #pageNav {
+    background: rgb(255 255 255 / 88%); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid #e5e9e0; padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 20px rgb(31 50 40 / 6%);
+  }
+  #pageNav button { border-radius: 12px; padding: 11px 0; }
+  #pageNav button.active { color: #14685a; background: #e7f4ee; }
+  .browse-row { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+  .browse-row.active { border-color: #14685a; background: #f2f8f5; }
+
+  /* 质感改版二轮：头部数据改横排网格，卡面换暖色 */
+  header.card #todayStats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+  header.card #todayStats .stat strong { font-size: 1.25rem; margin-right: 4px; }
+  header.card #todayStats .stat span { color: rgb(255 255 255 / 75%); font-size: .9rem; }
+  .card-front {
+    background: linear-gradient(180deg, #fdfefd, #f2f6f0);
+    border: 1px solid #e6eae1; border-radius: 16px; padding: 30px 16px 22px;
+  }
+
+  #cardBox:empty { display: none; }
+
+  #cardBox { background: transparent; border: none; box-shadow: none; padding: 0; min-height: 0; }
+
+  /* 评分栏吸在底部（导航栏上方），翻面后不用滚到底找按钮 */
+  #gradeBox {
+    position: sticky; bottom: 92px; z-index: 30;
+    background: rgb(255 255 255 / 94%); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    padding: 10px; border-radius: 16px; box-shadow: 0 10px 26px rgb(31 50 40 / 16%);
+    border: 1px solid #e7eae0;
+  }
+  .grade-hint { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+  <header class="card">
+    <h1>我的单词卡</h1>
+    <p>像 Anki 一样，记牢每一个词</p>
+    <p>Emily 的学习空间 · 雅思目标 6.5–7.0</p>
+    <p id="todayStats" aria-live="polite"></p>
+    <div class="progress" aria-label="词汇掌握进度"><div id="masterBar"></div></div>
+    <p id="masterText"></p>
+  </header>
+
+  <main>
+    <section id="sec-study" class="card" aria-labelledby="studyTitle">
+      <h2 id="studyTitle">今日学习</h2>
+      <p id="studyStats" aria-live="polite"></p>
+      <div id="howTo" class="howto">怎么学，就三步：<br>第一步：看到单词，先在心里想一想它是什么意思<br>第二步：点「显示答案」，对一下你想的对不对<br>第三步：按记得的程度点按钮——忘了也没关系，它过一会儿会自己再出现</div>
+      <div id="cardBox" aria-live="polite"></div>
+      <div id="gradeBox"></div>
+      <button id="startBtn" type="button">开始今日学习</button>
+      <p id="studyDone" role="status"></p>
+    </section>
+
+    <section id="sec-browse" class="card" hidden aria-labelledby="browseTitle">
+      <h2 id="browseTitle">词库</h2>
+      <label for="searchInput">搜索词库</label>
+      <input id="searchInput" type="search" placeholder="搜索单词或中文释义" autocomplete="off">
+      <label for="deckFilter">筛选牌组</label>
+      <select id="deckFilter">
+        <option value="">全部牌组</option>
+        <option value="academic">学术核心</option>
+        <option value="topic">话题词</option>
+      </select>
+      <label for="sortSel">排序方式</label>
+      <select id="sortSel">
+        <option value="due">到期优先</option>
+        <option value="alpha">字母</option>
+        <option value="recent">最近复习</option>
+      </select>
+      <div id="browseList"></div>
+      <div id="cardDetail"></div>
+    </section>
+
+    <section id="sec-add" class="card" hidden aria-labelledby="addTitle">
+      <h2 id="addTitle">加一张卡</h2>
+      <label for="addWord">单词</label>
+      <input id="addWord" type="text" placeholder="单词，如 sustainable" lang="en" autocapitalize="none">
+      <label for="addIpa">音标</label>
+      <input id="addIpa" type="text" placeholder="音标，如 /səˈsteɪnəbl/">
+      <label for="addPos">词性</label>
+      <input id="addPos" type="text" placeholder="词性，如 adj.">
+      <label for="addCn">中文释义</label>
+      <input id="addCn" type="text" placeholder="中文释义，如 可持续的">
+      <label for="addEn">英文释义</label>
+      <input id="addEn" type="text" placeholder="英文释义，如 able to continue over time" lang="en">
+      <label for="addEx">英文例句</label>
+      <input id="addEx" type="text" placeholder="英文例句，如 We need sustainable solutions." lang="en">
+      <label for="addExCn">例句中文翻译</label>
+      <input id="addExCn" type="text" placeholder="例句中文翻译，如 我们需要可持续的解决方案。">
+      <label for="addDeck">牌组</label>
+      <input id="addDeck" type="text" placeholder="牌组，如 academic 或 topic" autocapitalize="none">
+      <button id="addBtn" type="button">加入词库</button>
+      <p id="addMsg" role="status"></p>
+    </section>
+
+    <section id="sec-stats" class="card" hidden aria-labelledby="statsTitle">
+      <h2 id="statsTitle">统计</h2>
+      <div id="statsBox"></div>
+    </section>
+
+    <section id="sec-data" class="card" hidden aria-labelledby="dataTitle">
+      <h2 id="dataTitle">数据与设置</h2>
+      <label for="newLimit">每日新卡上限</label>
+      <input id="newLimit" type="number" min="0" step="1" inputmode="numeric">
+      <button id="exportJsonBtn" type="button">导出备份 JSON</button>
+      <button id="exportTsvBtn" type="button">导出给 Anki 的 TSV</button>
+      <label for="importFile">导入备份</label>
+      <input id="importFile" type="file" accept=".json">
+      <button id="resetBtn" type="button">清空全部进度（慎点）</button>
+      <p id="dataMsg" role="status"></p>
+    </section>
+
+  <nav id="pageNav" aria-label="分页导航">
+    <button type="button" data-page="study" class="active">📖 今日学习</button>
+    <button type="button" data-page="browse">🔍 查词</button>
+    <button type="button" data-page="more">⚙️ 更多</button>
+  </nav>
+  </main>
+
+  <footer>
+    <p>调度借 FSRS 思想的简化版 · 每天一点点，词会自己留下来<br>词库：Word Atlas 雅思词表（GitHub 开源，CC BY 4.0），7,298 词</p>
+  </footer>
+<script src="audio1.js"></script>
+<script src="audio2.js"></script>
+<script src="audio3.js"></script>
+<script src="audio4.js"></script>
+<script src="audio5.js"></script>
+<script src="audio6.js"></script>
+<script src="audio7.js"></script>
+<script src="audio8.js"></script>
+<script src="audio9.js"></script>
+<script src="audio10.js"></script>
+<script src="audio11.js"></script>
+<script src="audio12.js"></script>
+<script src="words1.js"></script>
+<script src="words2.js"></script>
+<script src="words3.js"></script>
+<script>
+(() => {
+  "use strict";
+  const KEY = "emilyAnkiV1", DAY = 86400000, AGAIN = 600000;
+  const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+  const FIELDS = ["id", "word", "ipa", "pos", "cn", "en", "ex", "exCn", "ex2", "ex2Cn", "collocation", "family", "syn", "tip", "deck", "level"];
+  const EMPTY = Object.freeze({ due: 0, interval: 0, ease: 2.5, reps: 0, lapses: 0, state: "new", suspended: false });
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const previousDay = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); };
+  const num = (v, fallback = 0) => typeof v === "number" && Number.isFinite(v) ? v : fallback;
+  const count = v => Math.max(0, Math.floor(num(v)));
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const sayMsg = (id, text) => { if ($(id)) $(id).textContent = text; };
+  const dateText = t => t > 0 ? new Date(t).toLocaleString("zh-CN") : "未安排";
+  let db, ALL, byId, snapshot, selectedId = "", timer = null, storageError = "";
+  let session = { started: false, active: false, current: null, queue: [], flipped: false, answered: 0 };
+
+  function cleanCounts(src) {
+    const out = Object.create(null);
+    if (src && typeof src === "object" && !Array.isArray(src))
+      for (const [k, v] of Object.entries(src))
+        if (/^\d{4}-\d{2}-\d{2}$/.test(k)) out[k] = count(v);
+    return out;
+  }
+
+  function normalize(src) {
+    if (!src || typeof src !== "object" || Array.isArray(src)) src = {};
+    const out = {
+      cards: Object.create(null), streak: count(src.streak),
+      lastDay: /^\d{4}-\d{2}-\d{2}$/.test(src.lastDay || "") ? src.lastDay : "",
+      reviewsByDay: cleanCounts(src.reviewsByDay), newByDay: cleanCounts(src.newByDay),
+      newLimit: Number.isSafeInteger(src.newLimit) && src.newLimit >= 0 ? src.newLimit : 20,
+      custom: []
+    };
+    const cards = src.cards || src.progress || {};
+    if (cards && typeof cards === "object" && !Array.isArray(cards)) {
+      for (const [id, r] of Object.entries(cards)) {
+        if (!r || typeof r !== "object" || Array.isArray(r)) continue;
+        const interval = Math.max(0, num(r.interval));
+        const due = Math.min(8640000000000000, Math.max(0, num(r.due)));
+        const reps = count(r.reps), lapses = count(r.lapses);
+        const state = ["new", "learning", "review"].includes(r.state) ? r.state :
+          (due || reps || lapses || interval ? "review" : "new");
+        out.cards[id] = { due, interval, ease: Math.max(1.3, num(r.ease, 2.5)), reps, lapses, state, suspended: !!r.suspended };
+      }
+    }
+    const ids = new Set((window.WORDS_FULL || []).map(c => String(c.id)));
+    if (Array.isArray(src.custom)) {
+      for (const c of src.custom) {
+        if (!c || typeof c !== "object" || !String(c.word || "").trim()) continue;
+        const id = String(c.id ?? "");
+        if (!id || ids.has(id)) continue;
+        const copy = {};
+        for (const f of FIELDS) copy[f] = String(c[f] ?? "");
+        copy.id = id;
+        copy.word = copy.word.trim();
+        copy.deck = copy.deck.trim() || "custom";
+        out.custom.push(copy);
+        ids.add(id);
+      }
+    }
+    return out;
+  }
+
+  function load() {
+    try { return normalize(JSON.parse(localStorage.getItem(KEY) || "{}")); }
+    catch (_) { storageError = "存档读取失败，当前使用空进度；原存档未自动删除。"; return normalize({}); }
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(db));
+      storageError = "";
+      return true;
+    } catch (_) {
+      storageError = "无法保存到本地，请检查浏览器存储空间并及时导出 JSON 备份。";
+      sayMsg("dataMsg", storageError);
+      return false;
+    }
+  }
+
+  function rebuild() {
+    ALL = (window.WORDS_FULL || []).concat(db.custom);
+    byId = new Map();
+    ALL.forEach((card, index) => byId.set(String(card.id), { card, index }));
+  }
+
+  function record(id, create = false) {
+    id = String(id);
+    if (own(db.cards, id)) return db.cards[id];
+    if (!create) return EMPTY;
+    return (db.cards[id] = { ...EMPTY });
+  }
+
+  function collect() {
+    const now = Date.now(), today = dayKey(), levels = {};
+    LEVELS.forEach(k => levels[k] = { total: 0, learned: 0 });
+    const s = { now, today, total: ALL.length, learned: 0, due: 0, overdue: 0, fresh: 0, dueCards: [], newCards: [], levels };
+    const allowance = Math.max(0, db.newLimit - (db.newByDay[today] || 0));
+    const midnight = new Date(); midnight.setHours(0, 0, 0, 0);
+    for (let i = 0; i < ALL.length; i++) {
+      const c = ALL[i], id = String(c.id), r = record(id), learned = r.state !== "new";
+      if (learned) s.learned++;
+      if (levels[c.level]) {
+        levels[c.level].total++;
+        if (learned) levels[c.level].learned++;
+      }
+      if (r.suspended) continue;
+      if (!learned) {
+        s.fresh++;
+        if (s.newCards.length < allowance) s.newCards.push({ id, index: i, isNew: true, ready: 0 });
+      } else if (r.due <= now) {
+        s.due++;
+        if (r.due < midnight.getTime()) s.overdue++;
+        s.dueCards.push({ id, index: i, isNew: false, ready: r.due });
+      }
+    }
+    s.dueCards.sort((a, b) => a.ready - b.ready || a.index - b.index);
+    s.availableNew = s.newCards.length;
+    s.streak = db.lastDay === today || db.lastDay === previousDay() ? db.streak : 0;
+    return s;
+  }
+
+  function metric(label, value) {
+    return `<div class="stat"><strong>${esc(value)}</strong><span> ${esc(label)}</span></div>`;
+  }
+
+  function renderHome() {
+    const s = snapshot;
+    if ($("todayStats")) $("todayStats").innerHTML =
+      metric("待复习", s.due) + metric("今日可学新卡", s.availableNew) +
+      metric("已学 / 总数", `${s.learned}/${s.total}`) + metric("连续天数", s.streak);
+    const percent = s.total ? s.learned / s.total * 100 : 0;
+    if ($("masterBar")) {
+      $("masterBar").style.width = `${percent}%`;
+      $("masterBar").setAttribute("role", "progressbar");
+      $("masterBar").setAttribute("aria-valuemin", "0");
+      $("masterBar").setAttribute("aria-valuemax", "100");
+      $("masterBar").setAttribute("aria-valuenow", percent.toFixed(1));
+    }
+    if ($("masterText")) $("masterText").textContent = LEVELS.map(k =>
+      `${k} 已学 ${s.levels[k].learned}/${s.levels[k].total}`).join(" · ");
+    if ($("startBtn")) $("startBtn").textContent = session.active ? "重新开始今日学习" : "开始今日学习";
+  }
+
+  function renderDecks() {
+    const el = $("deckFilter");
+    if (!el) return;
+    const old = el.value, decks = [...new Set(ALL.map(c => String(c.deck || "")).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en"));
+    el.innerHTML = `<option value="">全部话题</option>` + decks.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+    el.value = decks.includes(old) ? old : "";
+  }
+
+  function recentTime(c) {
+    const r = record(c.id);
+    if (r.state !== "new") return r.state === "learning" ? r.due - AGAIN : r.due - r.interval * DAY;
+    return /^u\d+$/.test(String(c.id)) ? Number(String(c.id).slice(1)) : 0;
+  }
+
+  function stateText(r) {
+    const state = ({ new: "未学", learning: "学习中", review: "复习中" })[r.state] || r.state;
+    return r.suspended ? `${state} · 已暂停` : state;
+  }
+
+  function renderBrowse() {
+    const box = $("browseList");
+    if (!box) return;
+    const q = ($("searchInput")?.value || "").trim().toLowerCase();
+    const deck = $("deckFilter")?.value || "", sort = $("sortSel")?.value || "due";
+    if (!q && !deck) {
+      box.innerHTML = `<p class="muted">词库共 ${ALL.length} 词。在上面输入单词或中文就能查，点开任意词能看详情、听发音。</p>`;
+      return;
+    }
+    const rows = [];
+    for (let i = 0; i < ALL.length; i++) {
+      const c = ALL[i];
+      if (deck && c.deck !== deck) continue;
+      if (q && !String(c.word || "").toLowerCase().includes(q) && !String(c.cn || "").toLowerCase().includes(q)) continue;
+      rows.push({ c, i });
+    }
+    if (sort === "alpha") rows.sort((a, b) => String(a.c.word).localeCompare(String(b.c.word), "en") || a.i - b.i);
+    else if (sort === "recent") rows.sort((a, b) => recentTime(b.c) - recentTime(a.c) || b.i - a.i);
+    else rows.sort((a, b) => {
+      const x = record(a.c.id), y = record(b.c.id);
+      const dx = x.suspended || x.state === "new" ? Infinity : x.due;
+      const dy = y.suspended || y.state === "new" ? Infinity : y.due;
+      return (dx === dy ? 0 : dx - dy) || a.i - b.i;
+    });
+    box.innerHTML = `<p class="muted" style="font-size:12px">共 ${rows.length} 条，只显示前 100 条，搜关键词缩小范围</p>` +
+      rows.slice(0, 100).map(({ c }) => {
+        const id = String(c.id), r = record(id);
+        return `<button type="button" class="browse-row${id === selectedId ? " active" : ""}" data-card="${esc(id)}" style="display:block;width:100%;text-align:left;margin:4px 0">
+          <strong>${esc(c.word)}</strong> <small>${esc(c.ipa)} ${esc(c.pos)} · ${esc(c.level)} · ${esc(c.deck)}</small>
+          <div>${esc(c.cn)}</div><small>${esc(stateText(r))}${r.state !== "new" ? ` · ${esc(dateText(r.due))}` : ""}</small></button>`;
+      }).join("");
+  }
+
+  function field(label, value) {
+    return value === "" || value === null || value === undefined ? "" :
+      `<div class="detail-field"><strong>${esc(label)}：</strong><span style="white-space:pre-wrap">${esc(value)}</span></div>`;
+  }
+
+  function pronunciationButton() {
+    return `<button type="button" data-action="speak" aria-label="英式发音">🔊 发音</button>`;
+  }
+
+  function answerHtml(c) {
+    return `<div class="card-answer">` +
+      field("中文", c.cn) + field("英文释义", c.en) +
+      field("例句", c.ex) + field("例句中译", c.exCn) +
+      field("例句 2", c.ex2) + field("例句 2 中译", c.ex2Cn) +
+      field("搭配", c.collocation) + field("词族", c.family) +
+      field("近义词", c.syn) + field("记忆提示", c.tip) + `</div>`;
+  }
+
+  function renderDetail() {
+    const el = $("cardDetail");
+    if (!el) return;
+    const item = byId.get(selectedId);
+    if (!item) { el.innerHTML = "<p>点击词条查看详情。</p>"; return; }
+    const c = item.card, r = record(selectedId);
+    el.innerHTML = `<h3>${esc(c.word)} ${pronunciationButton()}</h3>` +
+      field("ID", c.id) + field("音标", c.ipa) + field("词性", c.pos) +
+      field("话题", c.deck) + field("等级", c.level) + answerHtml(c) +
+      `<hr>` + field("状态", stateText(r)) + field("下次复习", r.state === "new" ? "未安排" : dateText(r.due)) +
+      field("间隔", `${r.interval} 天`) + field("难度系数", r.ease.toFixed(2)) +
+      field("连续成功次数", r.reps) + field("遗忘次数", r.lapses) +
+      `<div><button type="button" data-action="reset-card">重置此卡</button>
+      <button type="button" data-action="suspend">${r.suspended ? "恢复" : "暂停"}</button></div>`;
+  }
+
+  function renderStats() {
+    const el = $("statsBox");
+    if (!el) return;
+    const s = snapshot, days = [];
+    for (let n = 6; n >= 0; n--) {
+      const d = new Date(); d.setDate(d.getDate() - n);
+      const key = dayKey(d);
+      days.push({ key, n: db.reviewsByDay[key] || 0 });
+    }
+    el.innerHTML = `<div class="stats-grid">` + metric("总数", s.total) +
+      metric("已学", s.learned) + metric("待复习", s.due) + metric("逾期（今天以前到期）", s.overdue) +
+      metric("近 7 天复习量", days.reduce((sum, d) => sum + d.n, 0)) + `</div>
+      <h3>近 7 天复习量</h3><div>` +
+      days.map(d => `<div>${esc(d.key)}：${d.n} 次</div>`).join("") + `</div><h3>等级进度</h3>` +
+      LEVELS.map(k => {
+        const l = s.levels[k], p = l.total ? l.learned / l.total * 100 : 0;
+        return `<div class="level-progress"><div>${k}：${l.learned}/${l.total}（${p.toFixed(1)}%）</div>
+        <div class="deck-bar" role="progressbar" aria-label="${k}" aria-valuemin="0" aria-valuemax="${l.total || 1}" aria-valuenow="${l.learned}" style="height:9px;background:#e5e7eb;border-radius:6px;overflow:hidden;margin:4px 0 12px">
+        <div style="height:100%;width:${p}%;background:#5379cc"></div></div></div>`;
+      }).join("");
+  }
+
+  function schedule(r, grade, now = Date.now()) {
+    const next = { ...r };
+    if (grade === 1) {
+      next.interval = 0;
+      next.ease = Math.max(1.3, r.ease - 0.2);
+      next.reps = 0;
+      next.lapses++;
+      next.state = "learning";
+      next.due = now + AGAIN;
+    } else {
+      if (grade === 3) {
+        next.interval = r.interval < 1 ? 1 : Math.max(1, Math.round(r.interval * 1.2));
+        next.ease = Math.max(1.3, r.ease - 0.15);
+      } else if (grade === 4) {
+        next.interval = r.reps === 0 ? 1 : r.reps === 1 ? 6 : Math.max(1, Math.round(r.interval * r.ease));
+      } else {
+        next.interval = r.reps === 0 ? 4 : Math.max(1, Math.round(r.interval * r.ease * 1.3));
+        next.ease = r.ease + 0.15;
+      }
+      next.reps++;
+      next.state = "review";
+      next.due = Math.min(8640000000000000, now + next.interval * DAY);
+    }
+    return next;
+  }
+
+  function preview(r, grade) {
+    const n = schedule(r, grade);
+    return grade === 1 ? "10 分钟" : `${n.interval} 天`;
+  }
+
+  function renderStudy() {
+    const box = $("cardBox"), grades = $("gradeBox"), done = $("studyDone");
+    const item = session.current && byId.get(session.current.id);
+    if ($("studyStats")) $("studyStats").textContent = session.started ?
+      (item ? `第 ${session.answered + 1} 张 · 还剩 ${session.queue.length + 1} 张` : `这一轮学完了`) :
+      `今天要复习 ${snapshot.due} 张 · 新词 ${snapshot.availableNew} 张`;
+    const howTo = $("howTo"); if (howTo) howTo.hidden = session.started;
+    if ($("studyStats") && session.started && item && session.answered > 0)
+      $("studyStats").textContent += " · 接着上次的进度";
+    const startBtn = $("startBtn");
+    if (startBtn) {
+      if (session.started && item) { startBtn.hidden = true; }
+      else if (session.started) {
+        const left = snapshot.due + snapshot.availableNew;
+        startBtn.hidden = left <= 0;
+        startBtn.textContent = left > 0 ? `再学一轮（还有 ${left} 张）` : "开始今日学习";
+      } else {
+        const total = snapshot.due + snapshot.availableNew;
+        startBtn.hidden = total <= 0;
+        startBtn.textContent = total > 0 ? `开始今日学习（共 ${total} 张）` : "今天的都学完了，明天见";
+      }
+    }
+    if (!item) {
+      if (box) box.innerHTML = "";
+      if (grades) { grades.innerHTML = ""; grades.hidden = true; }
+      if (done) {
+        done.hidden = !session.started;
+        if (session.started) {
+          const next = session.queue.reduce((min, e) => Math.min(min, e.ready), Infinity);
+          done.textContent = Number.isFinite(next) ?
+            `本轮已完成当前可学卡片，${Math.max(1, Math.ceil((next - Date.now()) / 60000))} 分钟后有卡片重现，可稍后继续或浏览词库。` :
+            `本轮学习完成！共评分 ${session.answered} 次。${snapshot.due + snapshot.availableNew > 0 ? "还有可学卡片，可再次点击开始。" : "今天的队列已完成。"}`;
+        }
+      }
+      return;
+    }
+    if (done) done.hidden = true;
+    const c = item.card, r = record(c.id);
+    if (box) box.innerHTML = `<div class="card-front"><h2>${esc(c.word)}</h2>
+      <p>${esc(c.ipa)} ${esc(c.pos)}</p>${pronunciationButton()}</div>` +
+      (session.flipped ? `<hr>${answerHtml(c)}` : `<p class="think-hint">先在心里想一想：它是什么意思？</p><button type="button" data-action="reveal">显示答案</button>`);
+    if (grades) {
+      grades.hidden = !session.flipped;
+      grades.innerHTML = session.flipped ? `<div class="grade-hint">按你记得的程度点一个，就自动进入下一个词</div>` + [[1, "忘了", "Again"], [3, "有点难", "Hard"], [4, "记得", "Good"], [5, "太简单", "Easy"]].map(([g, cn, en], i) =>
+        `<button type="button" data-grade="${g}" title="快捷键 ${i + 1}">${cn}<br><small>${en} · ${preview(r, g)}后复习</small></button>`).join("") : "";
+    }
+  }
+
+  function renderAll() {
+    snapshot = collect();
+    renderHome(); renderBrowse(); renderDetail(); renderStats(); renderStudy();
+    if ($("newLimit") && document.activeElement !== $("newLimit")) $("newLimit").value = db.newLimit;
+    if (storageError) sayMsg("dataMsg", storageError);
+  }
+
+  function stopSession() {
+    clearTimeout(timer);
+    timer = null;
+    session = { started: false, active: false, current: null, queue: [], flipped: false, answered: 0 };
+    clearSession();
+  }
+
+  function nextCard() {
+    clearTimeout(timer);
+    timer = null;
+    session.current = null;
+    session.flipped = false;
+    const now = Date.now(), today = dayKey();
+    session.queue = session.queue.filter(e => {
+      if (!byId.has(e.id)) return false;
+      const r = record(e.id);
+      if (r.suspended) return false;
+      if (e.isNew) return r.state === "new" && (db.newByDay[today] || 0) < db.newLimit;
+      return r.state !== "new";
+    });
+    const index = session.queue.findIndex(e => e.ready <= now);
+    if (index >= 0) {
+      session.current = session.queue.splice(index, 1)[0];
+      if (session.current.isNew) {
+        const r = record(session.current.id, true);
+        r.state = "learning";
+        r.due = now;
+        db.newByDay[today] = (db.newByDay[today] || 0) + 1;
+        session.current.isNew = false;
+        save();
+      }
+      session.active = true;
+    } else if (session.queue.length) {
+      session.active = true;
+      const ready = session.queue.reduce((min, e) => Math.min(min, e.ready), Infinity);
+      timer = setTimeout(nextCard, Math.min(2147483647, Math.max(200, ready - now + 50)));
+    } else session.active = false;
+    if (session.started && !session.current && !session.queue.length) clearSession();
+    else saveSession();
+    renderAll();
+  }
+
+  function startStudy() {
+    clearTimeout(timer);
+    snapshot = collect();
+    session = {
+      started: true, active: true, current: null,
+      queue: snapshot.dueCards.concat(snapshot.newCards), flipped: false, answered: 0
+    };
+    nextCard();
+  }
+
+  function gradeCard(g) {
+    if (!session.current || !session.flipped || ![1, 3, 4, 5].includes(g)) return;
+    const id = session.current.id, r = record(id, true), today = dayKey();
+    if (r.suspended) { nextCard(); return; }
+    db.cards[id] = schedule(r, g);
+    db.reviewsByDay[today] = (db.reviewsByDay[today] || 0) + 1;
+    if (db.lastDay !== today) {
+      db.streak = db.lastDay === previousDay() ? db.streak + 1 : 1;
+      db.lastDay = today;
+    }
+    session.answered++;
+    if (g === 1) session.queue.push({ id, index: byId.get(id).index, isNew: false, ready: db.cards[id].due });
+    save();
+    nextCard();
+    requestAnimationFrame(() => $("sec-study")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }
+
+  function speakToast(msg, ms) {
+    try {
+      let t = document.getElementById("speakToast");
+      if (!t) {
+        t = document.createElement("div");
+        t.id = "speakToast";
+        t.setAttribute("role", "status");
+        t.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f3a3a;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;z-index:99;max-width:88vw;text-align:center;";
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      clearTimeout(t._h);
+      t._h = setTimeout(() => t.remove(), ms || 2200);
+    } catch (_) {}
+  }
+
+  const audioCache = (() => {
+    try { return JSON.parse(localStorage.getItem("emilyAnkiAudioV1") || "{}"); }
+    catch (_) { return {}; }
+  })();
+  let audioEl = null;
+
+  function playAudioUrl(url) {
+    if (!audioEl) audioEl = new Audio();
+    audioEl.src = url;
+    const pr = audioEl.play();
+    if (pr && pr.catch) pr.catch(() => speakToast("发音播放失败，检查一下网络"));
+  }
+
+  async function speak(word) {
+    // 真人发音：Free Dictionary API（音频来自 Wikimedia Commons 真人录音）。
+    // 优先英音(-uk)，其次美音(-us)；查到的地址存本地缓存，下次直接播。
+    if (!word) return;
+    const key = String(word).toLowerCase().trim();
+    const embedded = (window.EMBED_AUDIO || {})[key];
+    if (embedded) { playAudioUrl(embedded); return; }
+    if (audioCache[key]) { playAudioUrl(audioCache[key]); return; }
+    if (audioCache[key] === null) { speakToast("这个词暂无真人发音，先看音标跟读"); return; }
+    speakToast("正在找发音…", 1500);
+    try {
+      const r = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(key));
+      if (!r.ok) throw new Error("http " + r.status);
+      const data = await r.json();
+      const urls = [];
+      for (const e of (Array.isArray(data) ? data : [])) {
+        for (const ph of (e.phonetics || [])) {
+          if (ph && ph.audio) urls.push(ph.audio);
+        }
+      }
+      const pick = urls.find(u => /-uk\.mp3(\?|$)/i.test(u)) || urls.find(u => /-us\.mp3(\?|$)/i.test(u)) || urls[0];
+      if (pick) {
+        audioCache[key] = pick;
+        try { localStorage.setItem("emilyAnkiAudioV1", JSON.stringify(audioCache)); } catch (_) {}
+        playAudioUrl(pick);
+      } else {
+        audioCache[key] = null;
+        try { localStorage.setItem("emilyAnkiAudioV1", JSON.stringify(audioCache)); } catch (_) {}
+        speakToast("这个词暂无真人发音，先看音标跟读");
+      }
+    } catch (_) {
+      speakToast("没连上发音库，检查一下网络再点");
+    }
+  }
+
+  function alterSelected(action) {
+    if (!byId.has(selectedId)) return;
+    if (action === "reset-card") {
+      if (!window.confirm(`确定重置「${byId.get(selectedId).card.word}」的学习进度？今日新卡计数将保留。`)) return;
+      delete db.cards[selectedId];
+    } else record(selectedId, true).suspended = !record(selectedId).suspended;
+    session.queue = session.queue.filter(e => e.id !== selectedId);
+    const wasCurrent = session.current?.id === selectedId;
+    save();
+    if (wasCurrent || (session.active && !session.current)) nextCard();
+    else renderAll();
+  }
+
+  function addCard() {
+    const read = id => ($(id)?.value || "").trim();
+    const word = read("addWord"), cn = read("addCn");
+    if (!word || !cn) { sayMsg("addMsg", "请至少填写单词和中文释义。"); return; }
+    let stamp = Date.now();
+    while (byId.has("u" + stamp)) stamp++;
+    const c = {
+      id: "u" + stamp, word, ipa: read("addIpa"), pos: read("addPos"), cn,
+      en: read("addEn"), ex: read("addEx"), exCn: read("addExCn"),
+      ex2: "", ex2Cn: "", collocation: "", family: "", syn: "", tip: "",
+      deck: read("addDeck") || "custom", level: ""
+    };
+    db.custom.push(c);
+    rebuild(); renderDecks();
+    const ok = save();
+    ["addWord", "addIpa", "addPos", "addCn", "addEn", "addEx", "addExCn"].forEach(id => { if ($(id)) $(id).value = ""; });
+    sayMsg("addMsg", ok ? `已添加「${word}」，将按词库顺序纳入新卡。` : `「${word}」已加入本次页面，但本地保存失败，请导出备份。`);
+    renderAll();
+  }
+
+  function download(name, text, type) {
+    const blob = new Blob([text], { type }), url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = name; a.hidden = true;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportJson() {
+    try {
+      download(`emily-anki-${dayKey()}.json`, JSON.stringify({ version: 2, exportedAt: new Date().toISOString(), data: db }, null, 2), "application/json;charset=utf-8");
+      sayMsg("dataMsg", "JSON 备份已导出，包含全部学习进度和自定义卡片。");
+    } catch (_) { sayMsg("dataMsg", "导出失败，请检查浏览器下载权限。"); }
+  }
+
+  function exportTsv() {
+    const fields = ["word", "ipa", "pos", "cn", "en", "ex", "exCn", "collocation"];
+    const cell = v => String(v ?? "").replace(/[\t\r\n]+/g, " ");
+    try {
+      const lines = [fields.join("\t")];
+      for (const c of ALL) lines.push(fields.map(f => cell(c[f])).join("\t"));
+      download(`emily-words-${dayKey()}.tsv`, "\uFEFF" + lines.join("\r\n"), "text/tab-separated-values;charset=utf-8");
+      sayMsg("dataMsg", `已导出 ${ALL.length} 条词汇，共 8 列。`);
+    } catch (_) { sayMsg("dataMsg", "TSV 导出失败，请检查浏览器下载权限。"); }
+  }
+
+  async function importJson(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse((await file.text()).replace(/^\uFEFF/, ""));
+      const src = parsed && own(parsed, "data") ? parsed.data : parsed;
+      if (!src || typeof src !== "object" || Array.isArray(src) ||
+          !["cards", "progress", "custom", "reviewsByDay", "newByDay"].some(k => own(src, k))) {
+        throw new Error("这不是有效的学习备份文件。");
+      }
+      if (src.custom !== undefined && !Array.isArray(src.custom)) throw new Error("备份中的 custom 格式不正确。");
+      const cards = src.cards ?? src.progress;
+      if (cards !== undefined && (!cards || typeof cards !== "object" || Array.isArray(cards))) throw new Error("备份中的卡片进度格式不正确。");
+      const restored = normalize(src);
+      if (!window.confirm("导入将覆盖当前学习进度、设置和自定义卡片，确定恢复此备份？")) return;
+      stopSession();
+      db = restored;
+      selectedId = "";
+      rebuild(); renderDecks();
+      const ok = save();
+      if ($("newLimit")) $("newLimit").value = db.newLimit;
+      renderAll();
+      sayMsg("dataMsg", ok ? `恢复完成，当前共 ${ALL.length} 条词汇。` : storageError);
+    } catch (e) { sayMsg("dataMsg", `导入失败：${e instanceof SyntaxError ? "JSON 格式不正确。" : e.message || "无法读取文件。"}`); }
+    finally { event.target.value = ""; }
+  }
+
+  function bind(id, event, fn) { if ($(id)) $(id).addEventListener(event, fn); }
+
+
+  function showPage(name) {
+    const map = { study: ["sec-study"], browse: ["sec-browse"], more: ["sec-add", "sec-stats", "sec-data"] };
+    for (const [key, ids] of Object.entries(map)) {
+      for (const id of ids) { const el = $(id); if (el) el.hidden = key !== name; }
+    }
+    document.querySelectorAll("#pageNav [data-page]").forEach(b => b.classList.toggle("active", b.dataset.page === name));
+    window.scrollTo({ top: 0 });
+  }
+  function initPageNav() {
+    document.querySelectorAll("#pageNav [data-page]").forEach(b =>
+      b.addEventListener("click", () => showPage(b.dataset.page)));
+    showPage("study");
+  }
+
+
+  const SESSION_KEY = "emilyAnkiSessionV1";
+  function saveSession() {
+    try {
+      if (!session.started) { localStorage.removeItem(SESSION_KEY); return; }
+      const slim = e => e ? { id: e.id, index: e.index, isNew: !!e.isNew, ready: e.ready || 0 } : null;
+      localStorage.setItem(SESSION_KEY, JSON.stringify({
+        day: dayKey(), answered: session.answered,
+        current: slim(session.current), queue: session.queue.map(slim)
+      }));
+    } catch (_) {}
+  }
+  function restoreSession() {
+    try {
+      const raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      if (!d || d.day !== dayKey()) { localStorage.removeItem(SESSION_KEY); return; }
+      const ok = e => e && byId.has(e.id) && !record(e.id).suspended;
+      const queue = (d.queue || []).filter(ok);
+      let current = ok(d.current) ? d.current : null;
+      if (!current && !queue.length) { localStorage.removeItem(SESSION_KEY); return; }
+      session = { started: true, active: true, current, queue, flipped: false, answered: d.answered || 0 };
+      if (!current) nextCard();
+    } catch (_) {}
+  }
+  function clearSession() {
+    try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
+  }
+
+  function initTabs() {
+    const tabs = [...document.querySelectorAll("[data-tab]")];
+    const target = tab => {
+      const name = tab.dataset.tab;
+      if (!name) return null;
+      return document.getElementById(name) || document.getElementById(name + "Page") || document.getElementById(name + "Panel");
+    };
+    for (const tab of tabs) tab.addEventListener("click", () => {
+      const panel = target(tab);
+      if (!panel || panel === tab) return;
+      for (const other of tabs) {
+        const p = target(other);
+        if (!p || p === other) continue;
+        const active = p === panel;
+        p.hidden = !active;
+        p.classList.toggle("active", active);
+        other.classList.toggle("active", active);
+        other.setAttribute("aria-selected", String(active));
+      }
+    });
+  }
+
+  function init() {
+    db = load(); rebuild(); renderDecks(); initPageNav();
+    bind("startBtn", "click", e => { e.preventDefault(); startStudy(); });
+    bind("searchInput", "input", renderBrowse);
+    bind("deckFilter", "change", renderBrowse);
+    bind("sortSel", "change", renderBrowse);
+    bind("browseList", "click", e => {
+      const row = e.target.closest("[data-card]");
+      if (!row) return;
+      selectedId = row.dataset.card;
+      renderBrowse(); renderDetail();
+    });
+    bind("cardDetail", "click", e => {
+      const button = e.target.closest("[data-action]");
+      if (!button) return;
+      e.preventDefault();
+      if (button.dataset.action === "speak") speak(byId.get(selectedId)?.card.word);
+      else alterSelected(button.dataset.action);
+    });
+    bind("cardBox", "click", e => {
+      const button = e.target.closest("[data-action]");
+      if (!button || !session.current) return;
+      e.preventDefault();
+      if (button.dataset.action === "speak") speak(byId.get(session.current.id)?.card.word);
+      else if (button.dataset.action === "reveal") {
+        session.flipped = true; renderStudy();
+        requestAnimationFrame(() => $("gradeBox")?.scrollIntoView({ behavior: "smooth", block: "end" }));
+      }
+    });
+    bind("gradeBox", "click", e => {
+      const button = e.target.closest("[data-grade]");
+      if (button) { e.preventDefault(); gradeCard(Number(button.dataset.grade)); }
+    });
+    bind("addBtn", "click", e => { e.preventDefault(); addCard(); });
+    bind("newLimit", "change", () => {
+      const input = $("newLimit"), raw = input.value.trim(), value = Number(raw);
+      if (!raw || !Number.isSafeInteger(value) || value < 0) {
+        input.value = db.newLimit;
+        sayMsg("dataMsg", "每日新卡上限请输入大于等于 0 的整数。");
+        return;
+      }
+      db.newLimit = value;
+      const ok = save();
+      renderAll();
+      sayMsg("dataMsg", ok ? `每日新卡上限已保存为 ${value}。已引入的新卡仍可继续学习。` : storageError);
+    });
+    bind("exportJsonBtn", "click", e => { e.preventDefault(); exportJson(); });
+    bind("exportTsvBtn", "click", e => { e.preventDefault(); exportTsv(); });
+    bind("importFile", "change", importJson);
+    bind("resetBtn", "click", e => {
+      e.preventDefault();
+      if (!window.confirm("确定清除所有学习进度、设置和自定义卡片？建议先导出 JSON 备份。")) return;
+      try { localStorage.removeItem(KEY); location.reload(); }
+      catch (_) { sayMsg("dataMsg", "清除失败，浏览器未允许访问本地存储。"); }
+    });
+    document.addEventListener("keydown", e => {
+      if (e.repeat || e.ctrlKey || e.altKey || e.metaKey ||
+          e.target.closest("input,textarea,select,[contenteditable='true']")) return;
+      if (!session.current || !$("cardBox") || $("cardBox").getClientRects().length === 0) return;
+      if ((e.code === "Space" || e.key === " ") && !session.flipped) {
+        e.preventDefault(); session.flipped = true; renderStudy();
+      } else if (session.flipped && /^[1-4]$/.test(e.key)) {
+        e.preventDefault(); gradeCard([1, 3, 4, 5][Number(e.key) - 1]);
+      }
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) return;
+      if (session.active && !session.current) nextCard();
+      else renderAll();
+    });
+    initTabs();
+    restoreSession();
+    renderAll();
+    if (!(window.WORDS_FULL || []).length) sayMsg("dataMsg", "未检测到完整词库，请确认 index.html 先加载 data_full.js，再加载 app.js。");
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
+})();
+</script>
+</body>
+</html>
