@@ -33,7 +33,7 @@ if(roll())save();
 ["srs","input","output","focus"].forEach(k=>{const e=$("st-"+k);if(e){e.textContent=s.done[k]?"✓ 已完成":"待完成";e.classList.toggle("done",!!s.done[k]);}});
 const p=Math.min(100,s.minutes/60/575*100),b=$("hoursBar");
 if(b)b.style.width=p+"%";
-set("hoursText",`已累计 ${(s.minutes/60).toFixed(1)} 小时 · 当前约 A2（雅思 ≈3.5–4.0）· 到 6.5 约需再 350–400 学时，每天 1 小时约一年 · 总进度约 ${Math.round(p)}%`);
+set("hoursText",`已累计 ${(s.minutes/60).toFixed(1)} 小时 · 当前 A1+（雅思 ≈3.5–4.0，2026-11-28 实测）· 到 6.5 约需再 400–500 学时，每天 1 小时约一年多 · 总进度约 ${Math.round(p)}%`);
 }
 function markDone(k,m){
 roll();
