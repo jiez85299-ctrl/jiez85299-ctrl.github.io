@@ -240,7 +240,17 @@ function renderHome() {
   }
   $("storageNotice").hidden = storageAvailable;
 }
-function stopSpeech() { if (synth) synth.cancel(); }
+function stopSpeech() { if (synth) synth.cancel(); if (currentAudio) { try { currentAudio.pause(); } catch (_) {} currentAudio = null; } }
+let currentAudio = null;
+const loadedLessons = new Set();
+function loadLessonAudio(lessonId, callback) {
+  if (loadedLessons.has(String(lessonId))) { if (callback) callback(true); return; }
+  const script = document.createElement("script");
+  script.src = "audio-lesson-" + lessonId + ".js";
+  script.onload = () => { loadedLessons.add(String(lessonId)); if (callback) callback(true); };
+  script.onerror = () => { if (callback) callback(false); };
+  document.head.appendChild(script);
+}
 function unlockAudio() {
   try {
     const Audio = window.AudioContext || window.webkitAudioContext;
@@ -269,6 +279,32 @@ function tone(success) {
   } catch (_) {}
 }
 function speak(rate = 1) {
+  if (!active || screen !== "game" || paused) return;
+  const text = active.statements[index].english;
+  const playRecorded = () => {
+    const data = window.JB_AUDIO && window.JB_AUDIO[text];
+    if (!data) return false;
+    stopSpeech();
+    try {
+      const audio = new Audio(data);
+      audio.playbackRate = rate;
+      audio.onplay = () => { $("audioNote").textContent = rate < 1 ? "正在慢速朗读…" : "正在朗读…"; };
+      audio.onended = () => { if (screen === "game") $("audioNote").textContent = ""; };
+      audio.onerror = () => { currentAudio = null; speakWithSynth(rate); };
+      currentAudio = audio;
+      const p = audio.play();
+      if (p && p.catch) p.catch(() => { currentAudio = null; speakWithSynth(rate); });
+      return true;
+    } catch (_) { return false; }
+  };
+  if (playRecorded()) return;
+  loadLessonAudio(active.id, ok => {
+    if (!active || screen !== "game" || paused || !active.statements[index] || active.statements[index].english !== text) return;
+    if (ok && playRecorded()) return;
+    speakWithSynth(rate);
+  });
+}
+function speakWithSynth(rate = 1) {
   if (!active || screen !== "game" || paused) return;
   if (!synth || !window.SpeechSynthesisUtterance) {
     $("audioNote").textContent = "此浏览器不支持朗读，可继续使用中文造句。"; return;
@@ -307,6 +343,7 @@ function startCourse(course, restart) {
   clearTimeout(autoTimer); autoTimer = null;
   stopSpeech(); unlockAudio();
   active = course; paused = false; done = false;
+  loadLessonAudio(course.id);
   $("pauseOverlay").hidden = true;
   const s = courseState(course);
   if (restart || !s.inProgress) {
