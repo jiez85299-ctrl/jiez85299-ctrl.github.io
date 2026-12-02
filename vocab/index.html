@@ -592,6 +592,7 @@ progress.deck-bar::-moz-progress-bar {
     <p>像 Anki 一样，记牢每一个词</p>
     <p>Emily 的学习空间 · 雅思目标 6.5–7.0</p>
     <p id="todayStats" aria-live="polite"></p>
+    <p id="effNewNote" style="font-size:12px;margin:2px 0 0;opacity:.85"></p>
     <div class="progress" aria-label="词汇掌握进度"><div id="masterBar"></div></div>
     <p id="masterText"></p>
   </header>
@@ -658,6 +659,8 @@ progress.deck-bar::-moz-progress-bar {
       <h2 id="dataTitle">数据与设置</h2>
       <label for="newLimit">每日新卡上限</label>
       <input id="newLimit" type="number" min="0" step="1" inputmode="numeric">
+      <p style="font-size:12px;margin:2px 0">建议 5–10 个，复习优先；复习堆积时系统会自动降低今日新词。</p>
+      <p id="effNewNoteSet" style="font-size:12px;margin:2px 0"></p>
       <button id="exportJsonBtn" type="button">导出备份 JSON</button>
       <button id="exportTsvBtn" type="button">导出给 Anki 的 TSV</button>
       <label for="importFile">导入备份</label>
@@ -729,7 +732,8 @@ progress.deck-bar::-moz-progress-bar {
       cards: Object.create(null), streak: count(src.streak),
       lastDay: /^\d{4}-\d{2}-\d{2}$/.test(src.lastDay || "") ? src.lastDay : "",
       reviewsByDay: cleanCounts(src.reviewsByDay), newByDay: cleanCounts(src.newByDay),
-      newLimit: Number.isSafeInteger(src.newLimit) && src.newLimit >= 0 ? src.newLimit : 20,
+      newLimit: Number.isSafeInteger(src.newLimit) && src.newLimit >= 0 ? src.newLimit : 10,
+      dynNewV1: !!src.dynNewV1,
       custom: []
     };
     const cards = src.cards || src.progress || {};
@@ -758,6 +762,10 @@ progress.deck-bar::-moz-progress-bar {
         out.custom.push(copy);
         ids.add(id);
       }
+    }
+    if (!out.dynNewV1) {
+      if (out.newLimit === 20) out.newLimit = 10;
+      out.dynNewV1 = true;
     }
     return out;
   }
@@ -792,11 +800,35 @@ progress.deck-bar::-moz-progress-bar {
     return (db.cards[id] = { ...EMPTY });
   }
 
+  function dueReviewCount() {
+    const now = Date.now();
+    let n = 0;
+    for (const id of Object.keys(db.cards)) {
+      const r = db.cards[id];
+      if (r && r.state !== "new" && !r.suspended && r.due <= now) n++;
+    }
+    return n;
+  }
+
+  function effectiveNewLimit(preDue) {
+    const due = typeof preDue === "number" ? preDue : dueReviewCount();
+    if (due > 80) return 0;
+    if (due > 40) return Math.min(db.newLimit, 5);
+    return db.newLimit;
+  }
+
+  function newLimitNoteText() {
+    const due = dueReviewCount(), eff = effectiveNewLimit(due);
+    if (eff === db.newLimit) return `今日新词上限 ${eff} 个 · 先复习到期词，再学新词`;
+    if (eff === 0) return `到期复习有 ${due} 个，今天先清复习，不加新词`;
+    return `到期复习有 ${due} 个，新词上限自动降为 ${eff}`;
+  }
+
   function collect() {
     const now = Date.now(), today = dayKey(), levels = {};
     LEVELS.forEach(k => levels[k] = { total: 0, learned: 0 });
     const s = { now, today, total: ALL.length, learned: 0, due: 0, overdue: 0, fresh: 0, dueCards: [], newCards: [], levels };
-    const allowance = Math.max(0, db.newLimit - (db.newByDay[today] || 0));
+    const allowance = Math.max(0, effectiveNewLimit(dueReviewCount()) - (db.newByDay[today] || 0));
     const midnight = new Date(); midnight.setHours(0, 0, 0, 0);
     for (let i = 0; i < ALL.length; i++) {
       const c = ALL[i], id = String(c.id), r = record(id), learned = r.state !== "new";
@@ -841,6 +873,7 @@ progress.deck-bar::-moz-progress-bar {
     if ($("masterText")) $("masterText").textContent = LEVELS.map(k =>
       `${k} 已学 ${s.levels[k].learned}/${s.levels[k].total}`).join(" · ");
     if ($("startBtn")) $("startBtn").textContent = session.active ? "重新开始今日学习" : "开始今日学习";
+    if ($("effNewNote")) $("effNewNote").textContent = newLimitNoteText();
   }
 
   function renderDecks() {
@@ -1034,6 +1067,7 @@ progress.deck-bar::-moz-progress-bar {
     snapshot = collect();
     renderHome(); renderBrowse(); renderDetail(); renderStats(); renderStudy();
     if ($("newLimit") && document.activeElement !== $("newLimit")) $("newLimit").value = db.newLimit;
+    if ($("effNewNoteSet")) $("effNewNoteSet").textContent = newLimitNoteText();
     if (storageError) sayMsg("dataMsg", storageError);
   }
 
@@ -1054,7 +1088,7 @@ progress.deck-bar::-moz-progress-bar {
       if (!byId.has(e.id)) return false;
       const r = record(e.id);
       if (r.suspended) return false;
-      if (e.isNew) return r.state === "new" && (db.newByDay[today] || 0) < db.newLimit;
+      if (e.isNew) return r.state === "new" && (db.newByDay[today] || 0) < effectiveNewLimit();
       return r.state !== "new";
     });
     const index = session.queue.findIndex(e => e.ready <= now);
