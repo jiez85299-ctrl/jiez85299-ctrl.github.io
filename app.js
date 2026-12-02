@@ -109,9 +109,11 @@ return sentText(x);
 function renderInput(){
 const n=$("nceList");
 if(n){
-n.replaceChildren(B("整组跟读一遍",()=>{series(ss.map(x=>x.en),null,null,ss.map(x=>"s:"+x.id));markDone("input",20);}));
+const nce=ss.filter(x=>x.src==="nce");
+const drill=ss.filter(x=>x.src==="drill");
+n.replaceChildren(B("整组跟读一遍（只播课文原音）",()=>{series(nce.map(x=>x.en),null,null,nce.map(x=>"s:"+x.id));markDone("input",20);}));
 const groups=new Map();
-ss.forEach(x=>{const k=txt(x.lesson)||"跟读句子";if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x);});
+nce.forEach(x=>{const k=txt(x.lesson)||"跟读句子";if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x);});
 groups.forEach((a,k)=>{
 const g=E("section","nceGroup");g.append(E("h3","",k));
 a.forEach(x=>{
@@ -120,6 +122,15 @@ t.addEventListener("click",()=>speak(x.en,1,"s:"+x.id));
 r.append(t,E("div","ipa",x.ipa),B("播放",()=>speak(x.en,1,"s:"+x.id)));g.append(r);
 });n.append(g);
 });
+if(drill.length){
+const g=E("section","nceGroup");
+g.append(E("h3","","句型变式练习（合成音 · 非课文原音）"),B("变式整组（合成音）",()=>series(drill.map(x=>x.en),null,null,drill.map(x=>"s:"+x.id))));
+drill.forEach(x=>{
+const r=E("div","nceRow"),t=E("div","en",x.en);
+t.addEventListener("click",()=>speak(x.en,1,"s:"+x.id));
+r.append(t,E("div","ipa",x.ipa),B("播放",()=>speak(x.en,1,"s:"+x.id)));g.append(r);
+});n.append(g);
+}
 }
 const l=$("passageList");
 if(l){
