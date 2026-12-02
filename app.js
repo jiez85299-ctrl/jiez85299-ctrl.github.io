@@ -13,6 +13,8 @@ try{s=obj(JSON.parse(localStorage.getItem(K)||"{}"));}catch(_){}
 s.day=txt(s.day);s.done=obj(s.done);s.srs=obj(s.srs);s.sent=obj(s.sent);s.flu=obj(s.flu);s.fluLast=obj(s.fluLast);
 s.minutes=Math.max(0,Number(s.minutes)||0);s.newCount=Math.max(0,Math.floor(Number(s.newCount)||0));s.custom=arr(s.custom).filter(x=>x&&x.id&&txt(x.chunk).trim());
 s.errors=Array.isArray(s.errors)?s.errors.filter(x=>typeof x==="string").slice(0,3):["Dupont 的 Du：/dj/ 滑音没滑出来","词尾 /t/ 吞掉（PONT、coat）"];
+s.loop=arr(s.loop).filter(x=>x&&txt(x.text).trim());
+s.loopLast=obj(s.loopLast);
 try{is=obj(JSON.parse(localStorage.getItem(IK)||"{}"));}catch(_){}
 is={day:txt(is.day),srs:obj(is.srs),newCount:Math.max(0,Math.floor(Number(is.newCount)||0))};
 function save(){try{localStorage.setItem(K,JSON.stringify(s));}catch(_){}}
@@ -33,7 +35,7 @@ if(roll())save();
 ["srs","input","output","focus"].forEach(k=>{const e=$("st-"+k);if(e){e.textContent=s.done[k]?"✓ 已完成":"待完成";e.classList.toggle("done",!!s.done[k]);}});
 const p=Math.min(100,s.minutes/60/575*100),b=$("hoursBar");
 if(b)b.style.width=p+"%";
-set("hoursText",`已累计 ${(s.minutes/60).toFixed(1)} 小时 · 当前 A1+（雅思 ≈3.5–4.0，2026-11-28 实测）· 到 6.5 约需再 400–500 学时，每天 1 小时约一年多 · 总进度约 ${Math.round(p)}%`);
+set("hoursText",`已累计 ${(s.minutes/60).toFixed(1)} 小时 · 当前 A1+（雅思 ≈3.5–4.0，2026-11-28 实测）· 先以 500 学时为检查点，到时重测 CEFR 和四项再定 · 总进度约 ${Math.round(p)}%`);
 }
 function markDone(k,m){
 roll();
@@ -107,7 +109,7 @@ return sentText(x);
 function renderInput(){
 const n=$("nceList");
 if(n){
-n.replaceChildren(B("整组跟读一遍（25 分钟输入）",()=>{series(ss.map(x=>x.en),null,null,ss.map(x=>"s:"+x.id));markDone("input",25);}));
+n.replaceChildren(B("整组跟读一遍",()=>{series(ss.map(x=>x.en),null,null,ss.map(x=>"s:"+x.id));markDone("input",20);}));
 const groups=new Map();
 ss.forEach(x=>{const k=txt(x.lesson)||"跟读句子";if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x);});
 groups.forEach((a,k)=>{
@@ -140,7 +142,7 @@ const play=()=>speak(t,1,"p:"+p.id+":"+(i+1));
 sp.addEventListener("click",play);sp.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();play();}});
 nodes.push(sp);body.append(sp);if(i<a.length-1)body.append(document.createTextNode(" "));
 });
-r.append(B("整篇朗读",()=>series(a,nodes,()=>markDone("input",25),a.map((_,i)=>"p:"+p.id+":"+(i+1)))),body);
+r.append(B("整篇朗读",()=>series(a,nodes,()=>markDone("input",12),a.map((_,i)=>"p:"+p.id+":"+(i+1)))),body);
 }
 function pool(){
 const m=new Map();[...base,...s.custom].forEach(x=>{if(x&&x.id!=null&&txt(x.chunk).trim())m.set(String(x.id),x);});
@@ -281,6 +283,93 @@ function renderOutput(){
 const tasks=["复述今天读的短文","用 30 秒介绍我的家人","说说我今天早上的作息"];
 set("outputTask",tasks[new Date().getDay()%3]);renderErrors();
 }
+const LOOP_PROMPTS=[
+{cn:"你昨天晚上做了什么？",kw:["after work","cooked","went to bed"]},
+{cn:"介绍一下你的家人。",kw:["mother","father","live"]},
+{cn:"你今天早上几点起床？起床后做了什么？",kw:["got up","washed","breakfast"]},
+{cn:"你周末一般做什么？",kw:["weekend","shopping","rest"]},
+{cn:"说说你最喜欢的食物，你怎么做它？",kw:["favourite","cook","delicious"]},
+{cn:"你昨天去哪儿了？怎么去的？",kw:["yesterday","by bus","went"]},
+{cn:"介绍你的房间或你的家。",kw:["room","window","bed"]},
+{cn:"你为什么想学英语？",kw:["learn English","work","future"]},
+{cn:"说说你今天的计划。",kw:["today","plan","after"]},
+{cn:"你最近一次买东西买了什么？在哪儿买的？",kw:["bought","shop","last week"]},
+{cn:"介绍一个你喜欢的朋友。",kw:["friend","kind","together"]},
+{cn:"说说你每天上班/上学路上的事。",kw:["every day","bus","people"]},
+{cn:"昨天的天气怎么样？你做了什么？",kw:["weather","sunny","stayed"]},
+{cn:"你小时候住在哪里？",kw:["child","small town","lived"]}
+];
+let loopPromptIdx=Math.floor(Math.random()*LOOP_PROMPTS.length);
+function loopAddDays(ymd,n){
+const a=txt(ymd).split("-").map(Number),d=new Date(a[0],a[1]-1,a[2]);
+d.setDate(d.getDate()+n);
+return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function loopDueOf(item){
+if(item.done||item.stage===2)return null;
+return item.stage===0?loopAddDays(item.added,1):item.stage===1?loopAddDays(item.added,3):null;
+}
+function loopDueItems(){
+const d=date();
+return s.loop.filter(x=>{const due=loopDueOf(x);return !x.done&&due!==null&&due<=d;});
+}
+function renderLoopDue(){
+const a=loopDueItems(),next=s.loop.map(loopDueOf).filter(x=>x!==null).sort();
+if(a.length)set("loopDue",`延迟复述：今天有 ${a.length} 句到期（存入次日/三天后要复述的），说完点完成。`);
+else if(next.length)set("loopDue",`延迟复述：暂无到期句子，下一句将在 ${next[0]} 到期。`);
+else if(s.loop.length)set("loopDue","延迟复述：暂无到期句子，已存的句子都已完成。");
+else set("loopDue","延迟复述：还没有存入的句子，完成一轮开口闭环后在第 ⑤ 步存一句。");
+const l=$("loopDueList");if(!l)return;l.replaceChildren();
+a.forEach(x=>{
+const r=E("div",""),t=E("span","en",x.text);t.lang="en";
+r.append(t,E("span","badge",x.stage===0?"次日复述":"三天后复述"),B("读一遍",()=>speak(x.text,1)),B("完成",()=>{
+if(x.stage===0)x.stage=1;
+else{x.stage=2;x.done=true;}
+save();renderLoopDue();renderLoopSaved();
+}));
+l.append(r);
+});
+}
+function renderLoopSaved(){
+const l=$("loopSavedList");if(!l)return;
+l.replaceChildren(E("h3","",`已存的延迟复述（共 ${s.loop.length} 句）`));
+s.loop.forEach((x,i)=>{
+const r=E("div",""),t=E("span","en",x.text);t.lang="en";
+r.append(t,E("span",""," "+txt(x.added)+" "),E("span","badge",x.done||x.stage===2?"已完成":x.stage===1?"待三天复述":"待次日复述"),B("删除",()=>{
+s.loop.splice(i,1);save();renderLoopDue();renderLoopSaved();
+}));
+l.append(r);
+});
+}
+function renderLoopPrompt(){
+const e=$("loopPrompt");if(!e)return;
+const p=LOOP_PROMPTS[loopPromptIdx];
+e.replaceChildren(E("div","cn",p.cn),E("div","","关键词："+p.kw.join(" · ")));
+}
+function initLoop(){
+renderLoopPrompt();renderLoopDue();renderLoopSaved();
+on("loopNewPrompt",()=>{
+loopPromptIdx=(loopPromptIdx+1+Math.floor(Math.random()*(LOOP_PROMPTS.length-1)))%LOOP_PROMPTS.length;renderLoopPrompt();
+});
+initRecorder({btn:"loopRecBtn",play:"loopPlayBtn",state:"loopRecState",label:"开始录音"});
+on("loopSaveTranscript",()=>{
+const t=$("loopTranscript"),e=$("loopStuck");
+s.loopLast={transcript:t?txt(t.value):"",stuck:e?txt(e.value):"",day:date()};
+save();set("loopTranscriptState","已保存 ✓ 对照录音改完第 ④ 步的重点错，再去第 ⑤ 步重说一遍。");
+});
+on("loopSaveSentence",()=>{
+const e=$("loopSentence"),t=e&&e.value.trim();if(!t)return;
+s.loop.push({text:t,added:date(),stage:0,done:false});save();e.value="";
+set("loopSentenceState","已存入 ✓ 明天会提醒你复述这一句。");
+renderLoopDue();renderLoopSaved();markDone("output",18);
+});
+if(s.loopLast.day===date()){
+const t=$("loopTranscript"),e=$("loopStuck");
+if(t)t.value=txt(s.loopLast.transcript);
+if(e)e.value=txt(s.loopLast.stuck);
+set("loopTranscriptState","已载入今天保存的转录");
+}
+}
 function makeRecorder(btnEl,playEl,statusEl,label,o={}){
 let rec=null,stream=null,chunks=[],url="",player=null,phase="idle";
 const status=t=>{if(o.status)o.status(t);else if(statusEl)statusEl.textContent=txt(t);};
@@ -377,7 +466,7 @@ l.append(r);
 function practice(st){
 if(!sel)return;
 const id=String(sel.id),a=obj(s.sent[id]);
-s.sent[id]={st,n:Math.max(0,Number(a.n)||0)+1};save();renderSentences();practiceStatus();markDone("focus",10);
+s.sent[id]={st,n:Math.max(0,Number(a.n)||0)+1};save();renderSentences();practiceStatus();markDone("focus",5);
 }
 function initShadow(){
 renderTags();renderSentences();
@@ -564,7 +653,7 @@ table.append(row);
 function init(){
 D=obj(window.DATA);D2=obj(window.DATA2);D3=obj(window.DATA3);ss=arr(D.sentences).filter(Boolean);ps=arr(D.passages).filter(Boolean);base=arr(D.chunks).filter(Boolean);
 tags=Object.assign({final:"词尾 -s/-ed",linking:"连读弱读",vowel:"长短元音",th:"/θ ð/"},obj(D2.tags));
-roll();save();renderToday();renderInput();makeQueue();renderSrs();renderOutput();initShadow();initFlu();renderIpa();renderGrammar();
+roll();save();renderToday();renderInput();makeQueue();renderSrs();renderOutput();initLoop();initShadow();initFlu();renderIpa();renderGrammar();
 makeIQueue();renderISrs();renderSpeaking();renderWriting();
 on("addChunkBtn",()=>{
 const c=$("newChunk"),e=$("newChunkEx");
@@ -578,7 +667,7 @@ const e=$("errInput"),t=e&&e.value.trim();if(!t)return;
 if(s.errors.length>=3){window.alert("最多抓 3 个，先删掉一个");return;}
 s.errors.push(t);e.value="";save();renderErrors();
 });
-initRecorder({btn:"outRecBtn",play:"outPlayBtn",state:"outRecState",label:"开始录音",done:()=>markDone("output",15)});
+initRecorder({btn:"outRecBtn",play:"outPlayBtn",state:"outRecState",label:"开始录音",done:()=>markDone("output",18)});
 setInterval(()=>{
 if(roll()){save();renderToday();makeQueue();renderSrs();renderOutput();}
 if(iRoll()){iSave();makeIQueue();renderISrs();}

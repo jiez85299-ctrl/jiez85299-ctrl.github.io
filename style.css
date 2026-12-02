@@ -1194,3 +1194,31 @@ nav.tabbar {
   font-size: 13px;
   color: var(--ink-2);
 }
+
+/* 开口闭环（2026-12-02 双评审改造） */
+#loopPrompt .cn {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+#loopDueList > div,
+#loopSavedList > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.loopCheck {
+  margin: 6px 0 10px;
+  padding-left: 20px;
+}
+.loopCheck li {
+  margin: 3px 0;
+}
+#sec-loop textarea,
+#sec-loop input[type="text"] {
+  width: 100%;
+  margin: 4px 0 8px;
+}

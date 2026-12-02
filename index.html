@@ -33,7 +33,7 @@
 <p>Emily，记录你的累计指导学习进度</p>
 <div class="progress" aria-label="累计指导学习进度"><div id="hoursBar"></div></div>
 <p id="hoursText" aria-live="polite"></p>
-<small>锚点：A1 ≈ 雅思 2.5–3.0 · A1+ ≈ 3.5–4.0 · A2 ≈ 4.0–4.5 · B1 ≈ 4.5–5.5 · B2 ≈ 5.5–6.5 · C1 ≈ 7.0+。你现在是 A1+，在 A2 门槛上还没站稳，到 6.5 约需再 400–500 学时，每天 1 小时约一年多——不赶路，稳稳走。</small>
+<small>锚点：A1 ≈ 雅思 2.5–3.0 · A1+ ≈ 3.5–4.0 · A2 ≈ 4.0–4.5 · B1 ≈ 4.5–5.5 · B2 ≈ 5.5–6.5 · C1 ≈ 7.0+。你现在是 A1+，在 A2 门槛上还没站稳，先以 500 学时为检查点，到时重测 CEFR 和四项再定下一步——不赶路，稳稳走。</small>
 </section>
 
 <section id="sec-roadmap" class="card" aria-labelledby="roadmapTitle">
@@ -76,40 +76,55 @@
 </section>
 
 <section id="today" class="card" aria-labelledby="todayTitle">
-<h2 id="todayTitle">今日流水线（60 分钟 · 三件套）</h2>
+<h2 id="todayTitle">今日闭环（60 分钟 · 新版）</h2>
 <ol class="steps">
 <li class="step-card">
-<h3>① 单词 · 15 分钟（单词工具）</h3>
-<p>先清到期复习，再学新词 20 个，时间到就停。</p>
+<h3>① 单词 · 10 分钟（单词工具）</h3>
+<p>先清到期复习，再学新词 5–10 个（动态调整，复习没清完就不开新词）。</p>
 <span id="st-srs" role="status">待完成</span>
 <a class="button" href="#sec-srs">去词块复习</a>
 </li>
 <li class="step-card">
-<h3>② 句乐部 · 25 分钟 · 当前主攻</h3>
-<p>顺序刷课、不跳课，每课约 2–3 天；刷完 55 课这一段就转下一阶段听读。</p>
+<h3>② 句乐部 · 20 分钟 · 当前主攻</h3>
+<p>顺序刷课、不跳课；自测只看中文先说后写，每课过关要过三关：原句提取＋变体迁移＋延迟复测。</p>
 <span id="st-input" role="status">待完成</span>
 <a class="button" href="#sec-input">去跟读输入</a>
 </li>
 <li class="step-card">
-<h3>③ 主站开口 · 20 分钟</h3>
-<p>只练开口——跟读 + 口语题库按天轮换，写作句型隔天穿插。</p>
-<span id="st-output" role="status">待完成</span>
-<a class="button" href="#sec-speaking">去开口</a>
+<h3>③ 分级听读 · 12 分钟（今日输入）</h3>
+<p>不暂停、不查词，先听/读懂大意，95% 能懂才对；材料太难就降一级。</p>
+<span role="status">输入股</span>
+<a class="button" href="#sec-input">去今日输入</a>
 </li>
 <li class="step-card">
-<h3>错点专练 · 穿插在第 ③ 步里</h3>
+<h3>④ 开口闭环 · 18 分钟</h3>
+<p>无提示先说 → 录音 → 自我转录 → 只改 1–3 个 → 重新表达，跟读不能替代自主表达。</p>
+<span id="st-output" role="status">待完成</span>
+<a class="button" href="#sec-loop">去开口闭环</a>
+</li>
+<li class="step-card">
+<h3>错点专练 · 穿插在第 ④ 步里</h3>
 <p>实测的三个 A2 漏洞做成口头小练，慢速拆读 + 正常速各读几遍，弱读的 to 别怕，靠语法把它找回来。</p>
 <span id="st-focus" role="status">待完成</span>
 <a class="button" href="#sec-fix">去专练</a>
 </li>
 </ol>
-<p>只剩 20 分钟的日子：只做单词复习 + 句乐部，口语欠账不补、不断档最重要。</p>
+<p>只剩 20 分钟的日子：单词复习 8 分（不开新词）＋ 句乐部自测或开口 12 分——最弱的开口不断线，欠账不补、不断档最重要。</p>
+<p>周二 / 周四：开口闭环的后半段换成微写作 40–60 词（题目轮换：我的日常 / 昨天做了什么 / 我喜欢的食物 / 为什么学英语），写完只改 1–3 处再读一遍。</p>
+<p>每周一次陌生材料自测：没学过的短音频 + 短文 + 陌生话题说 60 秒，只看这三项，不看刷课进度。</p>
 </section>
 
 <p class="footNote">地基打牢 → 雅思词块、口语、写作三线并进 · 不承诺分数，只走稳每一步</p>
 </section>
 
 <section class="tabPanel" id="panel-shadow" data-panel="shadow" hidden>
+<section id="sec-today-input" class="card" aria-labelledby="todayInputTitle">
+<h2 id="todayInputTitle">今日输入 · 分级听读 12 分钟</h2>
+<p>意义聚焦输入：不暂停、不查词，先听 / 读懂大意，95% 能懂才对；一段听不懂大意说明材料太难，降一级再听。</p>
+<p>用下面「输入 · 分级听读」里的分级短文和新概念课文：先整篇听一遍，再读一遍，最后挑一句跟读收尾。</p>
+<a class="button" href="#sec-input">去分级听读材料</a>
+</section>
+
 <section id="sec-input" class="card" aria-labelledby="inputTitle">
 <h2 id="inputTitle">阶段一 · 地基 | 输入 · 分级听读</h2>
 <p>材料要大致全懂，读+听同步</p>
@@ -228,10 +243,55 @@
 </section>
 
 <section class="tabPanel" id="panel-speaking" data-panel="speaking" hidden>
+<section id="sec-loop" class="card" aria-labelledby="loopTitle">
+<h2 id="loopTitle">开口闭环 · 无提示表达五步</h2>
+<p>跟读不能替代自主表达。每轮：先说 → 录音 → 写下来 → 只改 1–3 个 → 再说一遍。</p>
+<p id="loopDue" aria-live="polite"></p>
+<div id="loopDueList" aria-label="到期的延迟复述句"></div>
+
+<h3>① 无提示表达</h3>
+<p>只看中文情境和关键词，不看英文答案。先开口说，再往下走。</p>
+<div id="loopPrompt" aria-label="当前中文情境题"></div>
+<button id="loopNewPrompt" type="button">换一题</button>
+
+<h3>② 录音 · 把刚才的表达录下来</h3>
+<div class="controls" role="group" aria-label="开口闭环录音">
+<button id="loopRecBtn" type="button">开始录音</button>
+<button id="loopPlayBtn" type="button" disabled>回放我的录音</button>
+<span id="loopRecState" role="status"></span>
+</div>
+
+<h3>③ 自我转录 · 把自己刚说的写下来</h3>
+<label for="loopTranscript">我刚才说的（照录音写，写不出说明当时是糊过去的）</label>
+<textarea id="loopTranscript" rows="4" placeholder="例如：Yesterday night I go home and cook dinner..."></textarea>
+<label for="loopStuck">卡住的中文词（当时想说却说不出的）</label>
+<input id="loopStuck" type="text" placeholder="例如：加班、洗澡水、楼下" autocomplete="off">
+<button id="loopSaveTranscript" type="button">保存转录</button>
+<span id="loopTranscriptState" role="status"></span>
+
+<h3>④ 对照纠错 · 本轮只改 1–3 个</h3>
+<ul class="loopCheck">
+<li>词尾 -s / -ed 有没有丢？（goes 的 s、worked 的 /t/）</li>
+<li>be 动词有没有漏？（I happy → I am happy）</li>
+<li>时态对不对？（说昨天的事有没有用过去式）</li>
+<li>词序是不是中文顺序直译？</li>
+</ul>
+<label for="loopFocus">本轮重点错（只写 1–3 个）</label>
+<input id="loopFocus" type="text" placeholder="例如：过去式忘了变；词尾 -ed 吞掉" autocomplete="off">
+
+<h3>⑤ 重新表达 · 再录一遍，并存一句延迟复述</h3>
+<p>关掉答案，用刚改好的说法把同一题再说一遍（可复用上面的录音按钮）。</p>
+<label for="loopSentence">本轮最想记住的一句（英文）</label>
+<input id="loopSentence" type="text" placeholder="例如：I went home after work and cooked dinner." autocomplete="off" lang="en">
+<button id="loopSaveSentence" type="button">存入延迟复述</button>
+<span id="loopSentenceState" role="status"></span>
+<div id="loopSavedList" aria-label="已存的延迟复述句"></div>
+</section>
+
 <section id="sec-speaking" class="card" aria-labelledby="speakingTitle">
 <h2 id="speakingTitle">阶段二 · 核心 | 口语题库</h2>
 <p>Part 1 练反应、Part 2 练成段表达、Part 3 练深入讨论。</p>
-<p>这是阶段二的主攻内容，现在只在每日第 ③ 步里轮换开口，不抢句乐部的进度。</p>
+<p>这是阶段二的主攻内容，现在只在每日第 ④ 步开口闭环里穿插，不抢句乐部的进度。</p>
 <h3>Part 1 高频题（每题 2 句 6.5–7 分档范文，可跟读）</h3>
 <div id="p1List"></div>
 <h3>Part 2 话题卡（1 分钟准备 + 2 分钟讲述，可录音回放）</h3>
@@ -352,3 +412,4 @@ window.speechSynthesis.speak(utterance);
 </script>
 </body>
 </html>
+
