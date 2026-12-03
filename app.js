@@ -163,12 +163,12 @@ function makeQueue(){
 roll();const a=pool(),now=Date.now();
 const due=a.filter(x=>own(s.srs,String(x.id))&&Number(obj(s.srs[String(x.id)]).due)<=now)
 .sort((a,b)=>Number(obj(s.srs[String(a.id)]).due)-Number(obj(s.srs[String(b.id)]).due));
-const fresh=a.filter(x=>!own(s.srs,String(x.id))).slice(0,Math.max(0,15-s.newCount));
+const fresh=a.filter(x=>!own(s.srs,String(x.id))).slice(0,Math.max(0,5-s.newCount));
 q=[...due,...fresh].map(x=>String(x.id));cur=null;reveal=false;qd=s.day;
 }
 function srsStats(){
 const a=pool(),now=Date.now(),n=a.filter(x=>own(s.srs,String(x.id))&&Number(obj(s.srs[String(x.id)]).due)<=now).length;
-set("srsStats",`待复习 ${n} · 今日新卡 ${s.newCount}/15 · 总卡 ${a.length}`);
+set("srsStats",`待复习 ${n} · 今日新卡 ${s.newCount}/5 · 总卡 ${a.length}`);
 }
 function renderSrs(){
 roll();if(qd!==s.day)makeQueue();
@@ -177,7 +177,7 @@ if(cur&&!a.some(x=>String(x.id)===cur))cur=null;
 while(!cur&&q.length){
 const id=q.shift();if(!a.some(x=>String(x.id)===id))continue;
 if(!own(s.srs,id)){
-if(s.newCount>=15)continue;
+if(s.newCount>=5)continue;
 s.newCount++;s.srs[id]={box:0,due:Date.now()};save();
 }
 cur=id;reveal=false;
