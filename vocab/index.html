@@ -584,6 +584,58 @@ progress.deck-bar::-moz-progress-bar {
     border: 1px solid #e7eae0;
   }
   .grade-hint { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 2px; }
+
+  /* --- 霓虹改版（2026-12-04，与主站/句乐部统一：近黑深蓝+荧光柠檬绿+粉紫） --- */
+  :root { color-scheme: dark; --primary: #C6FF3D; --muted: #8F97B3; --border: #272D42; color: #EEF0F8; background: #0B0D14; }
+  body { background: #0B0D14; }
+  header.card, section.card, .card { background: #141824; border-color: #272D42; box-shadow: 0 10px 30px rgb(0 0 0 / 35%); color: #EEF0F8; }
+  header.card { background: #1B2030; border: 1px solid #272D42; box-shadow: 0 14px 34px rgb(0 0 0 / 40%); }
+  header.card #masterBar { background: #FF5FA2; }
+  header.card .progress { background: #272D42; }
+  header.card #todayStats .stat span { color: #A7AEC4; }
+  a { color: #D9FF7A; }
+  button, .button { color: #141824; }
+  button.secondary, .button.secondary { color: #D9FF7A; background: #1B2030; border-color: #272D42; }
+  :where(a, button, input, select, [tabindex]):focus-visible { outline-color: #C6FF3D; }
+  input, select { background: #1B2030; color: #EEF0F8; border-color: #39415E; }
+  input::placeholder { color: #69708C; }
+  input:disabled, select:disabled { background: #232838; }
+  .progress, .deck-bar, progress.deck-bar::-webkit-progress-bar { background: #272D42; }
+  #masterBar { background: #C6FF3D; }
+  .deck-bar > *, progress.deck-bar::-webkit-progress-value, progress.deck-bar::-moz-progress-bar { background: #8B7BFF; }
+  progress.deck-bar { accent-color: #8B7BFF; }
+  .card-front { background: #1B2030; border-color: #272D42; }
+  .card-front h2 { color: #EEF0F8; }
+  #cardBox .word, #cardBox .front-word, #cardBox .front .term { color: #EEF0F8; }
+  #cardBox .phonetic, #cardBox .ipa { color: #A7AEC4; }
+  #cardBox .back, #cardBox .meaning, #cardBox .definition { color: #DDE3F2; }
+  #cardBox .back { border-top-color: #272D42; }
+  #cardBox .example { color: #A7AEC4; }
+  #cardBox hr { border-top-color: #272D42; }
+  .word-row { border-bottom-color: #272D42; }
+  .word-row .word { color: #EEF0F8; }
+  .word-row.due { background: #33182A; box-shadow: inset 3px 0 #FF5FA2; }
+  .word-row:hover { background-color: #1B2030; }
+  .due:not(.word-row) { color: #FFB1D1; background: #33182A; }
+  #gradeBox { background: rgb(20 24 36 / 94%); border-color: #272D42; box-shadow: 0 10px 26px rgb(0 0 0 / 45%); }
+  #gradeBox button:nth-child(1) { --grade-text: #FF9D7A; --grade-bg: #3A1D1A; --grade-border: #5A2E28; }
+  #gradeBox button:nth-child(2) { --grade-text: #FFD98A; --grade-bg: #33270E; --grade-border: #5A4517; }
+  #gradeBox button:nth-child(3) { --grade-text: #D9FF7A; --grade-bg: #212B12; --grade-border: #44551F; }
+  #gradeBox button:nth-child(4) { --grade-text: #B9A7FF; --grade-bg: #1D1B33; --grade-border: #2E2A55; }
+  #gradeBox button[data-grade="1"] { background: #3A1D1A; color: #FF9D7A; border-color: #5A2E28; }
+  #gradeBox button[data-grade="3"] { background: #33270E; color: #FFD98A; border-color: #5A4517; }
+  #gradeBox button[data-grade="4"] { background: #212B12; color: #D9FF7A; border-color: #44551F; }
+  #gradeBox button[data-grade="5"] { background: #1D1B33; color: #B9A7FF; border-color: #2E2A55; }
+  button[data-action="speak"] { background: #212B12; color: #D9FF7A; border-color: #44551F; }
+  button[data-action="reveal"] { background: #141824; color: #D9FF7A; border-color: #C6FF3D; }
+  #startBtn { background: #C6FF3D; color: #141824; box-shadow: 0 10px 22px rgb(198 255 61 / 25%); }
+  .howto { background: #1B2030; border-color: #272D42; border-left-color: #FF5FA2; color: #DDE3F2; }
+  .think-hint { color: #8F97B3; }
+  #pageNav { background: rgb(20 24 36 / 92%); border-top-color: #272D42; box-shadow: none; }
+  #pageNav button { color: #8F97B3; }
+  #pageNav button.active { color: #D9FF7A; background: #212B12; }
+  .browse-row { background: #1B2030; border-color: #272D42; color: #EEF0F8; }
+  .browse-row.active { border-color: #C6FF3D; background: #212B12; }
 </style>
 </head>
 <body>
@@ -990,8 +1042,8 @@ progress.deck-bar::-moz-progress-bar {
       LEVELS.map(k => {
         const l = s.levels[k], p = l.total ? l.learned / l.total * 100 : 0;
         return `<div class="level-progress"><div>${k}：${l.learned}/${l.total}（${p.toFixed(1)}%）</div>
-        <div class="deck-bar" role="progressbar" aria-label="${k}" aria-valuemin="0" aria-valuemax="${l.total || 1}" aria-valuenow="${l.learned}" style="height:9px;background:#e5e7eb;border-radius:6px;overflow:hidden;margin:4px 0 12px">
-        <div style="height:100%;width:${p}%;background:#5379cc"></div></div></div>`;
+        <div class="deck-bar" role="progressbar" aria-label="${k}" aria-valuemin="0" aria-valuemax="${l.total || 1}" aria-valuenow="${l.learned}" style="height:9px;background:#272D42;border-radius:6px;overflow:hidden;margin:4px 0 12px">
+        <div style="height:100%;width:${p}%;background:#C6FF3D"></div></div></div>`;
       }).join("");
   }
 
@@ -1159,7 +1211,7 @@ progress.deck-bar::-moz-progress-bar {
         t = document.createElement("div");
         t.id = "speakToast";
         t.setAttribute("role", "status");
-        t.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f3a3a;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;z-index:99;max-width:88vw;text-align:center;";
+        t.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#272D42;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;z-index:99;max-width:88vw;text-align:center;";
         document.body.appendChild(t);
       }
       t.textContent = msg;
