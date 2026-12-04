@@ -698,11 +698,15 @@ c.append(row);
 }
 function renderGrammar(){
 const r=$("grammarCards");if(!r)return;r.replaceChildren();
-arr(D2.grammar).slice(0,3).forEach(x=>{
-if(!x)return;const c=E("article","gcard");
-c.append(E("h3","",x.title),E("p","point",x.point),E("p","ex",x.ex),E("p","note",x.note),B("读例句",()=>speak(x.ex,1)));
+const passed=passedLessons();
+const all=arr(D2.grammar).filter(Boolean).slice().sort((a,b)=>(Number(a.lesson)||0)-(Number(b.lesson)||0));
+all.filter(x=>(Number(x.lesson)||0)<=passed).forEach(x=>{
+const c=E("article","gcard");
+c.append(E("h3","",x.title),E("p","point",x.point),E("p","ex",x.ex),E("p","note",x.note),E("p","note","句乐部第 "+(Number(x.lesson)||0)+" 课"),B("读例句",()=>speak(x.ex,1)));
 r.append(c);
 });
+const locked=all.filter(x=>(Number(x.lesson)||0)>passed);
+if(locked.length)r.append(E("p","","还有 "+locked.length+" 张语法卡 · 下一张在句乐部第 "+(Number(locked[0].lesson)||0)+" 课解锁 · 当前已真过 "+passed+" 课"));
 }
 function stopP2Timer(card){
 if(card&&p2TimerCard!==card)return;
