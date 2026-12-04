@@ -1,29 +1,29 @@
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  --bg: #F7F5F1;
-  --surface: #FFFFFF;
-  --surface-2: #FBFAF7;
-  --ink: #1D2521;
-  --ink-2: #5C6A63;
-  --ink-3: #8A968F;
-  --line: #E7E2D8;
+  --bg: #0B0D14;
+  --surface: #141824;
+  --surface-2: #1B2030;
+  --ink: #EEF0F8;
+  --ink-2: #A7AEC4;
+  --ink-3: #8F97B3;
+  --line: #272D42;
 
-  --brand: #0B6655;
-  --brand-dark: #084C40;
-  --brand-soft: #E4F0EB;
+  --brand: #C6FF3D;
+  --brand-dark: #D9FF7A;
+  --brand-soft: #212B12;
 
-  --accent: #E9A13B;
-  --accent-dark: #9A6A1D;
-  --accent-soft: #FBF0DA;
+  --accent: #FF5FA2;
+  --accent-dark: #FFB1D1;
+  --accent-soft: #33182A;
 
-  --warn-bg: #FBEEE2;
-  --warn: #96521F;
+  --warn-bg: #33231A;
+  --warn: #FFB08A;
 
   --radius: 18px;
   --radius-s: 13px;
-  --shadow: 0 1px 2px rgba(29, 37, 33, .04),
-    0 10px 30px rgba(29, 37, 33, .05);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .35),
+    0 10px 30px rgba(0, 0, 0, .35);
 
   --font-zh: -apple-system, BlinkMacSystemFont, "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -31,24 +31,24 @@
   --font-ipa: "Charis SIL", "Lucida Sans Unicode", Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
-  --progress-track: #EAE4D6;
-  --stage-dot-border: #CFC9BB;
-  --brand-line: #CBE0D6;
-  --button-line: #CBD8CF;
-  --disabled-bg: #E9E5DB;
-  --disabled-ink: #A39E90;
-  --placeholder: #A8A294;
-  --line-dashed: #EDE8DC;
-  --tag-bg: #F0EDE4;
-  --grammar-bg: #EFF5F1;
-  --grammar-line: #DCE7DE;
-  --error-ink: #7C4520;
+  --progress-track: #272D42;
+  --stage-dot-border: #39415E;
+  --brand-line: #44551F;
+  --button-line: #39415E;
+  --disabled-bg: #232838;
+  --disabled-ink: #6E7590;
+  --placeholder: #69708C;
+  --line-dashed: #232A3F;
+  --tag-bg: #1B2030;
+  --grammar-bg: #1D1B33;
+  --grammar-line: #2E2A55;
+  --error-ink: #FF9D7A;
 
-  --appbar-bg: rgba(247, 245, 241, .88);
-  --tabbar-bg: rgba(255, 255, 255, .9);
-  --dismiss-bg: rgba(255, 255, 255, .65);
-  --focus-ring: rgba(11, 102, 85, .35);
-  --input-focus-ring: rgba(11, 102, 85, .18);
+  --appbar-bg: rgba(11, 13, 20, .85);
+  --tabbar-bg: rgba(20, 24, 36, .92);
+  --dismiss-bg: rgba(20, 24, 36, .7);
+  --focus-ring: rgba(198, 255, 61, .45);
+  --input-focus-ring: rgba(198, 255, 61, .22);
 
   --content-width: 720px;
   --appbar-height: 52px;
@@ -1224,13 +1224,13 @@ nav.tabbar {
 }
 
 /* audit rebuild 2026-12-04 */
-.layerRow{display:flex;gap:.6em;padding:.35em 0;border-bottom:1px solid var(--line,#e6e8dc)}
+.layerRow{display:flex;gap:.6em;padding:.35em 0;border-bottom:1px solid var(--line,#272D42)}
 .layerRow strong{min-width:5.5em}
-.quizBox{margin-top:1em;padding-top:.6em;border-top:1px dashed var(--line,#ccc)}
+.quizBox{margin-top:1em;padding-top:.6em;border-top:1px dashed var(--line,#272D42)}
 .quizQ{margin:.6em 0}
 .quizQ button{margin:.15em .3em .15em 0}
-.quizQ button.picked{outline:2px solid #0B6655;font-weight:700}
+.quizQ button.picked{outline:2px solid #C6FF3D;font-weight:700}
 .checkItem{display:flex;gap:.5em;align-items:flex-start;margin:.35em 0}
-.warnNote{color:#b3261e;font-weight:600}
+.warnNote{color:#FF7A6B;font-weight:600}
 .frame{font-weight:600}
 #lessonSetInput{padding:.3em}
