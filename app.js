@@ -153,7 +153,9 @@ const play=()=>speak(t,1,"p:"+p.id+":"+(i+1));
 sp.addEventListener("click",play);sp.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();play();}});
 nodes.push(sp);body.append(sp);if(i<a.length-1)body.append(document.createTextNode(" "));
 });
-r.append(B("整篇朗读",()=>series(a,nodes,()=>markDone("input",12),a.map((_,i)=>"p:"+p.id+":"+(i+1)))),body);
+const played=new Set();
+nodes.forEach((sp,i)=>{sp.addEventListener("click",()=>{played.add(i);if(played.size>=Math.max(1,Math.ceil(a.length*0.8)))markDone("input",12);});});
+r.append(B("整篇朗读",()=>series(a,nodes,()=>markDone("input",12),a.map((_,i)=>"p:"+p.id+":"+(i+1)))),body,B("我听完＋跟读了 · 标完成",()=>markDone("input",12)));
 }
 function pool(){
 const m=new Map();[...base,...s.custom].forEach(x=>{if(x&&x.id!=null&&txt(x.chunk).trim())m.set(String(x.id),x);});
