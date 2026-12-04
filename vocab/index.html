@@ -661,6 +661,9 @@ progress.deck-bar::-moz-progress-bar {
       <input id="newLimit" type="number" min="0" step="1" inputmode="numeric">
       <p style="font-size:12px;margin:2px 0">建议 5–10 个，复习优先；复习堆积时系统会自动降低今日新词。</p>
       <p id="effNewNoteSet" style="font-size:12px;margin:2px 0"></p>
+      <label for="lessonInput">当前句乐部课次（本课优先按它提词）</label>
+      <input id="lessonInput" type="number" min="1" max="55" step="1" inputmode="numeric">
+      <p style="font-size:12px;margin:2px 0">新词会先出你在句乐部当前课及以前课里用到的词（如第 1 课的 need、food、today），学完的课往后调这个数字。</p>
       <button id="exportJsonBtn" type="button">导出备份 JSON</button>
       <button id="exportTsvBtn" type="button">导出给 Anki 的 TSV</button>
       <label for="importFile">导入备份</label>
@@ -696,6 +699,7 @@ progress.deck-bar::-moz-progress-bar {
 <script src="audio15.js"></script>
 <script src="audio16.js"></script>
 <script src="audio17.js"></script>
+<script>window.LESSON_RANK={"like":1.00001,"food":1.00003,"it":1.0001,"now":1.00016,"want":1.00027,"today":1.00032,"eat":1.00037,"every":1.0005,"day":1.0005,"all":1.00053,"need":1.00055,"tomorrow":1.0009,"know":1.00103,"soon":1.00107,"see":1.00109,"tonight":1.00112,"tell":1.00114,"something":1.00118,"important":1.00119,"very":1.00125,"impossible":1.00137,"good":1.00144,"possible":1.00153,"if":1.00163,"so":1.00172,"perfect":2.00016,"healthy":2.00021,"eighteen":2.00029,"rich":2.00051,"pretty":2.00069,"talk":2.00085,"with":2.00086,"help":2.00096,"believe":2.00101,"truth":2.00112,"study":2.00127,"because":2.00138,"sleep":3.00028,"explain":3.00045,"reason":3.00046,"why":3.00054,"ask":3.00056,"question":3.00058,"about":3.00062,"fly":3.00066,"sky":3.00067,"in":3.00068,"bird":3.0007,"but":3.00075,"read":3.00079,"home":3.0008,"walk":3.00088,"park":3.00089,"bed":3.00097,"on":3.00098,"tired":3.0013,"urgent":4.00016,"and":4.00018,"rest":4.00078,"can":5.0,"alone":5.00004,"later":5.0005,"should":5.00091,"future":5.00152,"week":5.00164,"next":5.00165,"story":5.00193,"dance":7.00011,"street":7.00014,"night":7.00017,"they":7.00041,"just":7.00056,"answer":7.0006,"as":7.00068,"restaurant":7.00076,"from":7.00077,"think":7.00097,"leave":7.00121,"stay":8.00001,"plan":8.00008,"him":8.0003,"city":8.00067,"country":8.00078,"month":8.00082,"early":8.0009,"pay":8.00095,"bill":8.00096,"her":8.00134,"travel":8.00143,"world":8.00144,"year":8.00151,"give":9.00008,"phone":9.00041,"number":9.00042,"my":9.00044,"your":9.00063,"hope":9.00079,"hand":9.00096,"advice":9.00113,"some":9.00114,"use":9.00144,"dictionary":9.00145,"bathroom":9.00199,"get":10.0,"there":10.00001,"time":10.00019,"forget":10.00037,"lock":10.00039,"door":10.0004,"house":10.00046,"when":10.00049,"remember":10.00052,"housework":10.0008,"wash":10.00095,"before":10.00104,"call":10.00116,"clean":10.00124,"room":10.00125,"find":10.00131,"key":10.00132,"lost":10.00146,"close":10.00155,"window":10.00156,"teach":11.00009,"anything":11.00013,"lesson":11.00016,"internet":11.0003,"cook":11.00035,"show":11.0005,"new":11.00075,"let":11.00086,"out":11.00106,"dangerous":11.00116,"father":11.00129,"open":11.00158,"yesterday":13.00012,"that":13.00036,"planned":13.00046,"last":13.00067,"teacher":13.00095,"young":13.00101,"weekend":13.00121,"change":13.00124,"saw":14.00025,"first":14.00028,"apple":14.00032,"ago":14.00042,"hour":14.00043,"drink":14.00047,"water":14.00048,"morning":14.00051,"any":14.0006,"already":14.00066,"job":14.00075,"lose":14.00077,"left":14.00086,"office":14.00088,"understand":14.00105,"buy":14.0012,"face":14.00138,"decide":15.00018,"dinner":15.00029,"decided":15.00032,"drive":15.00035,"car":15.00036,"mind":15.00058,"again":15.00067,"try":15.00073,"stop":15.00085,"way":15.00091,"found":15.00102,"same":15.00114,"nobody":15.0012,"party":16.0,"join":16.00001,"invite":16.00003,"often":16.00016,"really":16.00026,"refuse":16.00034,"enough":16.00042,"accept":16.0005,"responsibility":16.00051,"learn":16.00064,"driver":16.00073,"license":16.00074,"finish":16.00085,"watch":16.00105,"movie":16.00106,"our":17.0,"team":17.00001,"invitation":17.0001,"gift":17.00021,"homework":17.00036,"difficult":17.00068,"swim":17.00091,"sea":17.00092,"challenge":17.00106,"big":17.00115,"english":17.00117,"master":17.00122,"near":17.00129,"eating":18.00003,"kitchen":18.00009,"tea":18.00019,"garden":18.00025,"teaching":18.00036,"speak":18.00038,"learning":18.00049,"by":18.00059,"school":18.0007,"walking":18.00074,"friend":18.00077,"old":18.00078,"meet":18.0008,"bedroom":18.00088,"play":18.00103,"piano":18.00104,"living":18.0011,"book":19.0,"reading":19.00005,"moment":19.00011,"daughter":19.0003,"run":19.0004,"running":19.00044,"pool":19.00054,"swimming":19.00057,"mother":19.0008,"beef":19.00123,"cooking":19.0013,"shop":20.0,"market":20.00005,"super":20.00011,"supermarket":20.00012,"shopping":20.00016,"sunday":20.00031,"monday":20.00043,"wait":20.00047,"bus":20.00064,"after":20.00103,"attention":21.00001,"information":21.00017,"detail":21.00065,"discuss":21.00079,"together":21.00105,"problem":22.00003,"solve":22.00004,"wonder":22.00093,"banana":23.00005,"bag":23.00024,"please":23.00062,"look":24.00005,"myself":24.0002,"mirror":24.00022,"yourself":24.00027,"still":24.00038,"hear":24.00083,"person":24.00086,"project":25.00032,"toy":25.00055,"music":25.00099,"listen":25.00103,"guitar":25.00129,"back":25.00133,"ground":25.00134,"background":25.00135,"thing":25.00147,"nothing":25.00148,"name":26.0006,"say":26.00087,"handle":27.00001,"knife":27.00004,"machine":27.00009,"self":27.00031,"handling":27.00048,"police":27.0008,"life":27.00097,"force":27.00109,"hold":28.00002,"holding":28.00012,"right":28.00027,"fork":28.00032,"people":28.0004,"four":28.00041,"meeting":28.00077,"small":28.00104,"without":29.00013,"adult":29.00035,"alcohol":29.00116,"surprise":30.0,"dress":30.00093,"birth":30.00111,"birthday":30.00113,"make":30.00128,"cup":30.00129,"coffee":30.00131,"money":31.00015,"cake":31.00061,"making":31.00072,"body":31.00083,"everybody":31.00085,"video":31.00096,"best":31.00101,"decision":31.00131,"promise":32.00001,"keep":32.00014,"quiet":32.00027,"fish":32.0003,"fishing":32.00032,"secret":32.0004,"minute":32.00051,"balance":32.00059,"between":32.00067,"never":32.00123,"save":33.00001,"family":33.00033,"desk":33.00107,"egg":33.0012,"many":33.00131,"different":33.00134,"notice":34.00032,"wrong":34.00043,"difference":34.00068,"weapon":34.00081,"tool":34.00082,"child":34.00119,"children":34.0012,"american":35.00021,"british":35.00024,"pretend":35.0004,"innocent":35.00046,"doctor":35.00053,"more":35.00078,"than":35.00081,"else":35.00084,"ship":35.00093,"friendship":35.00094,"man":35.00106,"chinese":36.00005,"most":36.00009,"language":36.00011,"valuable":36.00044,"expensive":36.00072,"hotel":36.00106,"beautiful":36.00112,"girl":36.00115,"smile":36.00126,"famous":37.0,"sing":37.00013,"singer":37.00014,"one":37.00022,"paint":37.00028,"painting":37.00029,"land":37.00042,"mark":37.00043,"tower":37.00047,"wall":37.00056,"great":37.00057,"china":37.00059,"better":37.00069,"summer":37.00083,"winter":37.00084,"ball":38.0,"basket":38.00001,"basketball":38.00002,"high":38.00013,"chess":38.00023,"kid":38.00043,"prefer":38.00058,"smoke":38.00088,"strange":38.00099,"stranger":38.001,"anymore":38.00117,"love":38.0012,"company":38.00139,"boss":38.00168,"student":39.00017,"grandfather":39.00041,"flower":39.00065,"speaker":39.00072,"break":39.00132,"broken":39.00133,"stone":39.00138,"closed":39.00144,"foot":39.0017,"football":39.00172,"match":39.00173,"enjoy":40.00017,"free":40.00026,"around":40.00059,"practice":40.00079,"yoga":40.0008,"native":40.00096,"dancing":40.00114,"aloud":40.00135,"pronunciation":40.0014,"improve":40.00142,"skill":41.00015,"leaves":41.00045,"share":41.00091,"airport":41.00118,"anyone":41.0013,"dish":42.00016,"sun":42.00034,"sunset":42.00035,"deny":42.00057,"lie":42.00076,"sick":42.00083,"prison":42.00091,"escape":42.00093,"steal":42.00101,"bank":42.00105,"university":42.00116,"president":42.0013,"professor":42.0014,"admit":43.00006,"light":43.0001,"red":43.00011,"copy":43.00021,"classmate":43.00023,"late":43.00031,"being":43.00038,"public":43.00042,"afraid":43.00044,"avoid":43.00056,"style":43.0006,"lifestyle":43.00061,"maintain":43.00064,"hurt":43.00084,"silent":43.00092,"taxi":43.00102,"take":43.00103,"smoking":43.00113,"health":43.00116,"protect":43.00118,"white":43.00123,"feel":43.00131,"someone":43.00133,"permit":44.00009,"friday":44.00018,"during":44.00031,"or":44.00044,"test":44.00048,"calculator":44.00051,"blood":44.00063,"driving":44.00075,"policy":44.00077,"valid":44.00081,"abroad":44.00091,"passport":44.00098,"prohibit":44.00115,"law":44.00123,"laugh":44.00153,"class":44.0017,"classroom":44.00172,"fight":45.00086,"line":46.00024,"online":46.00025,"course":46.00026,"environment":46.00056,"immerse":46.00061,"fitness":46.00069,"noon":46.00088,"afternoon":46.00089,"cycle":46.00091,"cycling":46.00093,"attend":46.00101,"gym":46.00109,"lift":46.00112,"end":46.0012,"manage":47.00017,"quickly":47.00049,"much":47.0006,"short":47.00069,"such":47.00073,"write":47.00077,"fear":47.00095,"vacation":47.00118,"twice":48.00038,"learned":48.00041,"lot":48.00043,"visit":48.0006,"written":48.0007,"career":48.00075,"everything":48.00085,"live":48.00099,"since":48.00119,"solution":49.00001,"museum":49.00013,"abandon":49.00018,"town":49.00055,"fix":49.00086,"fixed":49.00087,"receive":49.00101,"email":49.00104,"report":49.00116,"writing":49.00119,"novel":49.00124,"tree":49.0013,"christmas":49.00131,"decorate":49.00142,"yet":49.00161,"busy":49.00163,"too":49.00165,"marry":50.00023,"married":50.00024,"kindergarten":50.00033,"childhood":50.00039,"move":50.00049,"both":50.00055,"place":50.00068,"japan":50.00091,"canada":50.00097,"ever":50.00103,"store":50.00109,"concert":50.00126,"wallet":50.00134,"rainbow":50.0014,"snow":50.00151,"mistake":51.00001,"strong":51.00034,"woman":51.0005,"funny":51.00071,"stupid":51.00082,"stubborn":51.00093,"scary":51.00135,"smart":52.0,"animal":52.00015,"design":52.00044,"challenging":52.00048,"several":52.00061,"france":52.00067,"arrive":52.00106,"adapt":52.00132,"adaptation":52.00133,"bear":53.0004,"born":53.00041,"baby":53.00043,"task":53.00085,"trip":53.00102,"spain":53.00104,"foreign":53.00115,"guest":54.00028,"send":54.0004,"host":54.00045,"publish":54.00058,"construct":54.00073,"build":54.00076,"building":54.00077,"construction":54.00084,"million":54.001,"repair":54.00112,"mechanic":54.00117,"announce":54.00129,"translate":54.00142,"into":54.00149,"fire":55.00047,"spread":55.00048,"garage":55.0006,"storm":55.00063,"bridge":55.00071,"rain":55.00073,"rainy":55.00074,"season":55.00075,"correct":55.00081,"error":55.00085,"submit":55.00087,"sell":55.00096,"ticket":55.00101,"password":55.00116,"system":55.00121};</script>
 <script src="words1.js"></script>
 <script src="words2.js"></script>
 <script src="words3.js"></script>
@@ -733,6 +737,7 @@ progress.deck-bar::-moz-progress-bar {
       lastDay: /^\d{4}-\d{2}-\d{2}$/.test(src.lastDay || "") ? src.lastDay : "",
       reviewsByDay: cleanCounts(src.reviewsByDay), newByDay: cleanCounts(src.newByDay),
       newLimit: Number.isSafeInteger(src.newLimit) && src.newLimit >= 0 ? src.newLimit : 10,
+      lesson: Number.isSafeInteger(src.lesson) && src.lesson >= 1 && src.lesson <= 55 ? src.lesson : 1,
       dynNewV1: !!src.dynNewV1,
       custom: []
     };
@@ -827,7 +832,7 @@ progress.deck-bar::-moz-progress-bar {
   function collect() {
     const now = Date.now(), today = dayKey(), levels = {};
     LEVELS.forEach(k => levels[k] = { total: 0, learned: 0 });
-    const s = { now, today, total: ALL.length, learned: 0, due: 0, overdue: 0, fresh: 0, dueCards: [], newCards: [], levels };
+    const s = { now, today, total: ALL.length, learned: 0, due: 0, overdue: 0, fresh: 0, dueCards: [], newCards: [], newCand: [], priorityLeft: 0, levels };
     const allowance = Math.max(0, effectiveNewLimit(dueReviewCount()) - (db.newByDay[today] || 0));
     const midnight = new Date(); midnight.setHours(0, 0, 0, 0);
     for (let i = 0; i < ALL.length; i++) {
@@ -840,7 +845,10 @@ progress.deck-bar::-moz-progress-bar {
       if (r.suspended) continue;
       if (!learned) {
         s.fresh++;
-        if (s.newCards.length < allowance) s.newCards.push({ id, index: i, isNew: true, ready: 0 });
+        const rk = (window.LESSON_RANK || {})[String(c.word || "").toLowerCase()];
+        const prio = typeof rk === "number" && Math.floor(rk) <= (db.lesson || 1) ? rk : 9999;
+        if (prio < 9999) s.priorityLeft++;
+        s.newCand.push({ id, index: i, isNew: true, ready: 0, prio });
       } else if (r.due <= now) {
         s.due++;
         if (r.due < midnight.getTime()) s.overdue++;
@@ -848,6 +856,8 @@ progress.deck-bar::-moz-progress-bar {
       }
     }
     s.dueCards.sort((a, b) => a.ready - b.ready || a.index - b.index);
+    s.newCand.sort((a, b) => a.prio - b.prio || a.index - b.index);
+    s.newCards = s.newCand.slice(0, allowance);
     s.availableNew = s.newCards.length;
     s.streak = db.lastDay === today || db.lastDay === previousDay() ? db.streak : 0;
     return s;
@@ -861,6 +871,7 @@ progress.deck-bar::-moz-progress-bar {
     const s = snapshot;
     if ($("todayStats")) $("todayStats").innerHTML =
       metric("待复习", s.due) + metric("今日可学新卡", s.availableNew) +
+      metric("本课优先未学", s.priorityLeft) +
       metric("已学 / 总数", `${s.learned}/${s.total}`) + metric("连续天数", s.streak);
     const percent = s.total ? s.learned / s.total * 100 : 0;
     if ($("masterBar")) {
@@ -1067,6 +1078,7 @@ progress.deck-bar::-moz-progress-bar {
     snapshot = collect();
     renderHome(); renderBrowse(); renderDetail(); renderStats(); renderStudy();
     if ($("newLimit") && document.activeElement !== $("newLimit")) $("newLimit").value = db.newLimit;
+    if ($("lessonInput") && document.activeElement !== $("lessonInput")) $("lessonInput").value = db.lesson || 1;
     if ($("effNewNoteSet")) $("effNewNoteSet").textContent = newLimitNoteText();
     if (storageError) sayMsg("dataMsg", storageError);
   }
@@ -1404,6 +1416,18 @@ progress.deck-bar::-moz-progress-bar {
       const ok = save();
       renderAll();
       sayMsg("dataMsg", ok ? `每日新卡上限已保存为 ${value}。已引入的新卡仍可继续学习。` : storageError);
+    });
+    bind("lessonInput", "change", () => {
+      const input = $("lessonInput"), raw = input.value.trim(), value = Number(raw);
+      if (!raw || !Number.isSafeInteger(value) || value < 1 || value > 55) {
+        input.value = db.lesson || 1;
+        sayMsg("dataMsg", "课次请输入 1 到 55 的整数。");
+        return;
+      }
+      db.lesson = value;
+      const ok = save();
+      renderAll();
+      sayMsg("dataMsg", ok ? `当前句乐部课次已保存为第 ${value} 课，新词将先出这一课及以前的本课词。` : storageError);
     });
     bind("exportJsonBtn", "click", e => { e.preventDefault(); exportJson(); });
     bind("exportTsvBtn", "click", e => { e.preventDefault(); exportTsv(); });
