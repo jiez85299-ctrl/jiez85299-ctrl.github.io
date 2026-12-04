@@ -847,6 +847,7 @@ if(anyWarn)el.append(E("p","warnNote","⚠ 勾中任一条：先停新课一周�
 }
 function init(){
 if(window.AUDIO2){window.AUDIO=Object.assign({},obj(window.AUDIO),obj(window.AUDIO2));}
+if(window.AUDIO_A1){window.AUDIO=Object.assign({},obj(window.AUDIO),obj(window.AUDIO_A1));}
 D=obj(window.DATA);D2=obj(window.DATA2);D3=obj(window.DATA3);ss=arr(D.sentences).filter(Boolean);ps=arr(D.passages).filter(Boolean);base=arr(D.chunks).filter(Boolean);
 tags=Object.assign({final:"词尾 -s/-ed",linking:"连读弱读",vowel:"长短元音",th:"/θ ð/"},obj(D2.tags));
 roll();save();renderToday();renderInput();makeQueue();renderSrs();renderOutput();initLoop();initShadow();initFlu();renderIpa();renderGrammar();
