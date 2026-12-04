@@ -15,13 +15,17 @@ s.minutes=Math.max(0,Number(s.minutes)||0);s.newCount=Math.max(0,Math.floor(Numb
 s.errors=Array.isArray(s.errors)?s.errors.filter(x=>typeof x==="string").slice(0,3):["Dupont 的 Du：/dj/ 滑音没滑出来","词尾 /t/ 吞掉（PONT、coat）"];
 s.loop=arr(s.loop).filter(x=>x&&txt(x.text).trim());
 s.loopLast=obj(s.loopLast);
+s.dayLog=obj(s.dayLog);s.dayLog.invest=obj(s.dayLog.invest);s.dayLog.perf=obj(s.dayLog.perf);
+s.passageQuiz=obj(s.passageQuiz);s.migration=arr(s.migration);s.stuckWords=arr(s.stuckWords).filter(x=>x&&txt(x.text).trim());
+s.openedPassages=arr(s.openedPassages);s.lessonSet=Math.max(0,Math.floor(Number(s.lessonSet)||0));
+s.selfCheck=obj(s.selfCheck);s.cefrCheck=obj(s.cefrCheck);s.mastery80=!!s.mastery80;
 try{is=obj(JSON.parse(localStorage.getItem(IK)||"{}"));}catch(_){}
 is={day:txt(is.day),srs:obj(is.srs),newCount:Math.max(0,Math.floor(Number(is.newCount)||0))};
 function save(){try{localStorage.setItem(K,JSON.stringify(s));}catch(_){}}
 function iSave(){try{localStorage.setItem(IK,JSON.stringify(is));}catch(_){}}
 function roll(){
 const d=date();let c=false;
-if(s.day!==d){s.day=d;s.done={srs:false,input:false,output:false,focus:false};s.newCount=0;s.newDay=d;c=true;}
+if(s.day!==d){s.day=d;s.done={srs:false,input:false,output:false,focus:false};s.dayLog={invest:{},perf:{}};s.newCount=0;s.newDay=d;c=true;}
 if(s.newDay!==d){s.newDay=d;s.newCount=0;c=true;}
 return c;
 }
@@ -30,16 +34,95 @@ const d=date();
 if(is.day!==d){is.day=d;is.newCount=0;return true;}
 return false;
 }
+function readJulebu(){
+try{const j=obj(JSON.parse(localStorage.getItem("julebu-replica-v1")||"{}"));const cs=obj(j.courses);let passed=0,started=0,found=false;
+Object.keys(cs).forEach(k=>{const c=obj(cs[k]);const n=parseInt(k,10);if(!n)return;found=true;if(c.lastIndex>0||c.completed)started=Math.max(started,n);if(c.completed&&!c.delayedRetest)passed=Math.max(passed,n);});
+return{passed,started,found};}catch(_){return{passed:0,started:0,found:false};}
+}
+function readVocab(){
+try{const v=obj(JSON.parse(localStorage.getItem("emilyAnkiV1")||"{}"));const cards=obj(v.cards);const now=Date.now();let due=0,found=false;
+Object.keys(cards).forEach(k=>{const c=obj(cards[k]);found=true;if(c.state&&c.state!=="new"&&!c.suspended&&Number(c.due)<=now)due++;});
+const nt=obj(v.newByDay);return{due,newToday:Math.max(0,Math.floor(Number(nt[date()])||0)),found};}catch(_){return{due:0,newToday:0,found:false};}
+}
+function passedLessons(){if(s.lessonSet>0)return s.lessonSet;return readJulebu().passed;}
+function pastUnlocked(){return passedLessons()>=14&&!!s.mastery80;}
+const PAST_CHUNKS=["went to school","had breakfast","saw a friend","bought some food","took a bus","made a cake","got up at seven","came home late","said thank you","did it yesterday","ate an egg","drank some tea","read a book","wrote a letter","drove to work","paid ten dollars","thought about it","told me the truth","found the key","gave me a bag"];
+let _corpus=null;
+function formCount(p){
+if(!_corpus)_corpus=ss.map(x=>x.en).concat(ps.flatMap(x=>passageLines(x))).join(" ").toLowerCase();
+const FORMSET=["like","want","need","have","can","will","would","should","was","were","went","bought","paid","is","are","get","go","make","eat","drink","read","see","take","come","say","do","live","work","cook"];
+const stems=new Set(((txt(p.frame)+" "+txt(p.ex)).toLowerCase().match(/[a-z']+/g)||[]).filter(w=>FORMSET.includes(w)));
+let n=0;stems.forEach(w=>{const m=_corpus.match(new RegExp("\\b"+w+"\\b","g"));n+=m?m.length:0;});
+return n;
+}
+function promptUnlocked(p){
+if(formCount(p)<3)return false;
+if(p.need==="past")return pastUnlocked();
+return true;
+}
+function stage3Unlocked(){return passedLessons()>=48;}
+function chunkDueCount(){const a=pool(),now=Date.now();return a.filter(x=>own(s.srs,String(x.id))&&Number(obj(s.srs[String(x.id)]).due)<=now).length;}
 function renderToday(){
 if(roll())save();
-["srs","input","output","focus"].forEach(k=>{const e=$("st-"+k);if(e){e.textContent=s.done[k]?"✓ 已完成":"待完成";e.classList.toggle("done",!!s.done[k]);}});
+["srs","input","output","focus","review"].forEach(k=>{const e=$("st-"+k);if(e){const st=stepStatus(k);e.textContent=st;e.classList.toggle("done",st.indexOf("✓")===0);}});
 const p=Math.min(100,s.minutes/60/575*100),b=$("hoursBar");
 if(b)b.style.width=p+"%";
-set("hoursText",`已累计 ${(s.minutes/60).toFixed(1)} 小时 · 当前 A1+（雅思 ≈3.5–4.0，2026-11-28 实测）· 先以 500 学时为检查点，到时重测 CEFR 和四项再定 · 总进度约 ${Math.round(p)}%`);
+set("hoursText",`投入时长累计 ${(s.minutes/60).toFixed(1)} 小时（只记投入，不代表学会；能力看下面四层记录）· 当前 A1+（雅思 ≈3.5–4.0，2026-11-28 实测）· 先以 500 投入小时为检查点，到时重测 CEFR 和四项再定`);
+renderLayers();renderLoad();renderLessonCard();
+}
+function stepStatus(k){
+const inv=!!s.dayLog.invest[k];
+if(k==="input"){const q=s.dayLog.perf.quiz;if(q&&q.total)return `投入✓ · 理解题 ${q.score}/${q.total}（能力层）`;return inv?"投入✓ · 理解题还没答（不算完成）":"待完成";}
+if(k==="output"){return inv?"✓ 已完成一轮（投入）":"待完成";}
+if(k==="review"){return inv?"✓ 已复盘":"待复盘";}
+return inv?"✓ 已投入":"待完成";
+}
+function renderLayers(){
+const el=$("layersSummary");if(!el)return;el.replaceChildren();
+const inv=Object.keys(s.dayLog.invest).filter(k=>s.dayLog.invest[k]);
+const rows=[];
+rows.push(["投入（打卡）",inv.length?`今天已投入：${inv.map(k=>({srs:"单词+语块",input:"听读",output:"开口",focus:"错点专练"})[k]||k).join("、")} · 累计 ${(s.minutes/60).toFixed(1)} 小时`:"今天还没开始。打卡只证明练过，不证明学会。"]);
+const q=s.dayLog.perf.quiz;
+rows.push(["当次独立表现",q&&q.total?`今天听读理解题 ${q.score}/${q.total}（先答后看、没看答案）`:"今天还没有独立表现记录：去答一篇短文的理解题，或做句乐部自测。"]);
+const oldQuiz=Object.keys(s.passageQuiz).filter(id=>{const r=obj(s.passageQuiz[id]);return r.firstDay&&r.firstDay<date()&&r.day===date();});
+rows.push(["延迟保持",oldQuiz.length?`今天复答了旧短文：${oldQuiz.join("、")}（隔天还能答对才算真记住）`:`延迟复述到期 ${loopDueItems().length} 句；旧短文第二天复答一次，答对才算保持住。`]);
+const mig=s.migration[s.migration.length-1];
+rows.push(["陌生迁移",mig?`最近一次陌生材料自测：${mig.day} · ${mig.id} 理解题 ${mig.score}/${mig.total}（共 ${s.migration.length} 次记录）`:"还没有陌生材料记录：每周用一篇没学过的短文自测一次（入口在下面）。"]);
+rows.forEach(([t,v])=>{const r=E("div","layerRow");r.append(E("strong","",t),E("span","",v));el.append(r);});
+}
+function renderLoad(){
+const el=$("loadSummary");if(!el)return;
+const cd=chunkDueCount(),v=readVocab(),total=cd+(v.found?v.due:0);
+let advice="总负荷正常，新卡照常开（单词+语块新卡合计上限 10/天）。";
+if(v.found&&total>80)advice="总负荷过高：今天不开任何新卡，先清复习。";
+else if(v.found&&total>40)advice="总负荷偏高：今天新卡减半。";
+el.textContent=v.found?`今日待复习总量：语块 ${cd} + 单词 ${v.due} = ${total}（两套 SRS 合并计算）。${advice}`:`今日待复习：主站语块 ${cd}；单词工具的待复习数在单词工具里看（本机同浏览器打开过单词工具后这里会自动合并显示）。`;
+}
+function renderLessonCard(){
+const el=$("lessonCard");if(!el)return;el.replaceChildren();
+const passed=passedLessons(),cur=Math.min(55,passed+1),info=obj(window.LESSON_INFO)[String(cur)]||{};
+const j=readJulebu();
+el.append(E("p","","脊柱：其他三块只跟你正在学的这一课走。"));
+el.append(E("p","",`进度来源：${s.lessonSet>0?"手动设置":j.found?"已自动读到句乐部进度":"还没读到句乐部进度（在本机浏览器打开过句乐部后会自动读；读不到时用下面手动设置）"} · 已真过 ${passed} 课 · 当前主线第 ${cur} 课`));
+if(info.frame)el.append(E("p","","本课句型："+info.frame));
+if(info.func)el.append(E("p","","交际功能："+info.func+"。脊柱按课走，但同一个功能会在听读、开口里换不同场景反复回收，不只出现一次。"));
+if(arr(info.words).length)el.append(E("p","","本课词（单词工具会优先出这些）："+arr(info.words).join(" · ")));
+el.append(E("p","",pastUnlocked()?"过去时开口题：已解锁 ✓（课次门槛＋掌握度门槛都过了）":"过去时开口题：锁定中。解锁要两个门槛都过：①句乐部第 13–14 课真过（自测＋延迟复测）；②现在时在新语境、无提示下正确率 ≥80%（下面勾选）。另有一条产出规则：任何句型先在输入材料里出现 ≥3 次，才许出对应的开口题。"));
+const mrow=E("label","checkItem");const mcb=document.createElement("input");mcb.type="checkbox";mcb.checked=!!s.mastery80;
+mcb.addEventListener("change",()=>{s.mastery80=mcb.checked;save();renderToday();renderLoopPrompt();});
+mrow.append(mcb,E("span","","我已自测过：现在时句型换新场景、无提示说，正确率 ≥80%"));el.append(mrow);
+if(passed>=10){
+el.append(E("h3","","过去时先遣：20 个高频不规则动词，整块先记（先词块、后规则）"));
+const pc=E("div","");
+PAST_CHUNKS.forEach(c=>{pc.append(B(c,()=>speak(c,1)),document.createTextNode(" "));});
+el.append(pc,E("p","","点一下能听发音。这些是整块记的，不拆规则；学到第 13–14 课时它们会变成你已经认识的老朋友。"));
+}
+const inp=$("lessonSetInput");if(inp&&document.activeElement!==inp)inp.value=s.lessonSet||"";
+const note=$("lessonSetNote");if(note)note.textContent=s.lessonSet>0?`当前用手动设置：已真过第 ${s.lessonSet} 课。填 0 保存可恢复自动读取。`:"手动设置只在自动读不到时用：填你已经真过（自测+延迟复测都过）的最后一课课号。";
 }
 function markDone(k,m){
 roll();
-if(["srs","input","output","focus"].includes(k)&&!s.done[k]){s.done[k]=true;s.minutes+=Math.max(0,Number(m)||0);save();}
+if(["srs","input","output","focus","review"].includes(k)&&!s.dayLog.invest[k]){s.dayLog.invest[k]=true;s.done[k]=true;s.minutes+=Math.max(0,Number(m)||0);save();}
 renderToday();
 }
 function stopSpeech(){
@@ -135,10 +218,18 @@ r.append(t,E("div","ipa",x.ipa),B("播放",()=>speak(x.en,1,"s:"+x.id)));g.appen
 const l=$("passageList");
 if(l){
 l.replaceChildren();
-ps.slice(0,3).forEach(p=>{
+[["core","精学轨 · 只用已学句型（跟当前课次走）"],["wide","泛听读轨 · 可超前一级，只抓大意、不考产出"]].forEach(([track,label])=>{
+const group=ps.filter(p=>(p.track||"core")===track);
+if(!group.length)return;
+l.append(E("h3","",label));
+group.forEach(p=>{
 const c=E("article","passageCard");
-c.append(E("h3","",p.title),E("div","level",p.level),E("p","",p.intro),B("读+听",()=>openPassage(p)));
+const qz=obj(s.passageQuiz[p.id]);
+c.append(E("h3","",p.title),E("div","level",p.level+(p.lesson?" · 句乐部第 "+p.lesson+" 课带":"")),E("p","",p.intro),
+E("p","",qz.total?`理解题：${qz.score}/${qz.total} · ${qz.day}${qz.firstDay&&qz.firstDay<qz.day?" · 含延迟复答":""}`:"理解题：还没答（听读完成以答对为准，不以播完为准）"),
+B("读+听",()=>openPassage(p)));
 l.append(c);
+});
 });
 }
 }
@@ -154,8 +245,42 @@ sp.addEventListener("click",play);sp.addEventListener("keydown",e=>{if(e.key==="
 nodes.push(sp);body.append(sp);if(i<a.length-1)body.append(document.createTextNode(" "));
 });
 const played=new Set();
-nodes.forEach((sp,i)=>{sp.addEventListener("click",()=>{played.add(i);if(played.size>=Math.max(1,Math.ceil(a.length*0.8)))markDone("input",12);});});
-r.append(B("整篇朗读",()=>series(a,nodes,()=>markDone("input",12),a.map((_,i)=>"p:"+p.id+":"+(i+1)))),body,B("我听完＋跟读了 · 标完成",()=>markDone("input",12)));
+nodes.forEach((sp,i)=>{sp.addEventListener("click",()=>{played.add(i);if(played.size>=Math.max(1,Math.ceil(a.length*0.8)))markDone("input",20);});});
+r.append(B("整篇朗读",()=>series(a,nodes,()=>markDone("input",20),a.map((_,i)=>"p:"+p.id+":"+(i+1)))),body,B("我听完＋跟读了 · 记投入",()=>markDone("input",20)));
+if(!s.openedPassages.includes(p.id)){s.openedPassages.push(p.id);save();}
+const quizBox=E("div","quizBox");r.append(quizBox);renderQuiz(p,quizBox,false);
+}
+function renderQuiz(p,box,testMode){
+box.replaceChildren();
+const qs=arr(p.quiz);
+box.append(E("h3","",testMode?"陌生材料自测 · 理解题（先答完再看答案）":"理解题 · 先答完再看答案（答对才算听读完成）"));
+if(!qs.length){box.append(E("p","","这篇还没有理解题。"));return;}
+const picks=new Array(qs.length).fill(-1);
+qs.forEach((q,qi)=>{
+const qd=E("div","quizQ");qd.append(E("p","",`第 ${qi+1} 题：${q.q}`));
+arr(q.options).forEach((op,oi)=>{
+const b=B(op,()=>{picks[qi]=oi;qd.querySelectorAll("button").forEach(x=>x.classList.remove("picked"));b.classList.add("picked");});
+if(picks[qi]===oi)b.classList.add("picked");
+qd.append(b);
+});
+box.append(qd);
+});
+const result=E("p","");result.setAttribute("role","status");
+box.append(B("提交答案 · 看结果",()=>{
+if(picks.some(x=>x<0)){result.textContent="先把每题都选一个答案。";return;}
+let score=0;qs.forEach((q,qi)=>{if(picks[qi]===Number(q.answer))score++;});
+const prev=obj(s.passageQuiz[p.id]);
+s.passageQuiz[p.id]={score,total:qs.length,day:date(),firstDay:prev.firstDay||date(),tries:Math.max(0,Number(prev.tries)||0)+1};
+s.dayLog.perf.quiz={id:p.id,score,total:qs.length};
+if(testMode)s.migration.push({day:date(),id:p.id,score,total:qs.length});
+save();markDone("input",20);renderInput();
+box.replaceChildren(E("h3","",`结果：${score}/${qs.length}`),E("p","",score>=Math.ceil(qs.length*2/3)?"达到完成线（至少对 2/3）✓ 这次听读记为能力层完成。":"还没到完成线（至少对 2/3）：看下面解析，再读一遍原文，明天复答一次。"));
+qs.forEach((q,qi)=>{
+const d=E("div","quizQ");
+d.append(E("p","",`第 ${qi+1} 题：${q.q}`),E("p","",`正确答案：${arr(q.options)[Number(q.answer)]||""}`),E("p","",q.why||""));
+box.append(d);
+});
+}),result);
 }
 function pool(){
 const m=new Map();[...base,...s.custom].forEach(x=>{if(x&&x.id!=null&&txt(x.chunk).trim())m.set(String(x.id),x);});
@@ -165,12 +290,12 @@ function makeQueue(){
 roll();const a=pool(),now=Date.now();
 const due=a.filter(x=>own(s.srs,String(x.id))&&Number(obj(s.srs[String(x.id)]).due)<=now)
 .sort((a,b)=>Number(obj(s.srs[String(a.id)]).due)-Number(obj(s.srs[String(b.id)]).due));
-const fresh=a.filter(x=>!own(s.srs,String(x.id))).slice(0,Math.max(0,5-s.newCount));
+const cap=Math.max(0,Math.min(5,10-readVocab().newToday));const fresh=a.filter(x=>!own(s.srs,String(x.id))).slice(0,Math.max(0,cap-s.newCount));
 q=[...due,...fresh].map(x=>String(x.id));cur=null;reveal=false;qd=s.day;
 }
 function srsStats(){
 const a=pool(),now=Date.now(),n=a.filter(x=>own(s.srs,String(x.id))&&Number(obj(s.srs[String(x.id)]).due)<=now).length;
-set("srsStats",`待复习 ${n} · 今日新卡 ${s.newCount}/5 · 总卡 ${a.length}`);
+set("srsStats",`待复习 ${n} · 今日新语块 ${s.newCount}（与单词工具新词合并上限 10/天）· 总卡 ${a.length}`);
 }
 function renderSrs(){
 roll();if(qd!==s.day)makeQueue();
@@ -236,6 +361,12 @@ const a=iPool(),now=Date.now(),n=a.filter(x=>own(is.srs,String(x.id))&&Number(ob
 set("iSrsStats",`待复习 ${n} · 今日新卡 ${is.newCount}/10 · 雅思词块总卡 48`);
 }
 function renderISrs(){
+if(!stage3Unlocked()){
+set("iSrsStats","阶段锁：阶段三（句乐部第 48 课起）解锁 · 当前已真过 "+passedLessons()+" 课");
+const c0=$("iSrsCard");if(c0){c0.replaceChildren();c0.onclick=null;c0.append(E("div","","雅思词块 48 张（B2+）先锁起来：现在看是天书，学到阶段三它们才是“下一级”。目录：学术高频 + 8 大话题词块包。"));}
+const b0=$("iSrsBtns");if(b0)b0.replaceChildren();
+return;
+}
 if(iRoll())iSave();
 if(iqd!==is.day)makeIQueue();
 const a=iPool();
@@ -296,22 +427,12 @@ function renderOutput(){
 const tasks=["复述今天读的短文","用 30 秒介绍我的家人","说说我今天早上的作息"];
 set("outputTask",tasks[new Date().getDay()%3]);renderErrors();
 }
-const LOOP_PROMPTS=[
-{cn:"你昨天晚上做了什么？",kw:["after work","cooked","went to bed"]},
-{cn:"介绍一下你的家人。",kw:["mother","father","live"]},
-{cn:"你今天早上几点起床？起床后做了什么？",kw:["got up","washed","breakfast"]},
-{cn:"你周末一般做什么？",kw:["weekend","shopping","rest"]},
-{cn:"说说你最喜欢的食物，你怎么做它？",kw:["favourite","cook","delicious"]},
-{cn:"你昨天去哪儿了？怎么去的？",kw:["yesterday","by bus","went"]},
-{cn:"介绍你的房间或你的家。",kw:["room","window","bed"]},
-{cn:"你为什么想学英语？",kw:["learn English","work","future"]},
-{cn:"说说你今天的计划。",kw:["today","plan","after"]},
-{cn:"你最近一次买东西买了什么？在哪儿买的？",kw:["bought","shop","last week"]},
-{cn:"介绍一个你喜欢的朋友。",kw:["friend","kind","together"]},
-{cn:"说说你每天上班/上学路上的事。",kw:["every day","bus","people"]},
-{cn:"昨天的天气怎么样？你做了什么？",kw:["weather","sunny","stayed"]},
-{cn:"你小时候住在哪里？",kw:["child","small town","lived"]}
+const LOOP_PROMPTS=(window.DATA4&&Array.isArray(window.DATA4.prompts)&&window.DATA4.prompts.length)?window.DATA4.prompts:[
+{cn:"介绍一下你的家人。",kw:["mother","father","family"],frame:"My mother is ___. My father is ___.",ex:"My mother is a teacher. My father is a driver.",need:null,unlock:null},
+{cn:"说说你最喜欢的食物。",kw:["like","food","eat"],frame:"I like ___. I don't like ___. I want to eat ___ today.",ex:"I like rice. I don't like fish. I want to eat rice today.",need:null,unlock:null},
+{cn:"说说你今天的计划。",kw:["today","want to","need to"],frame:"Today I want to ___. I need to ___.",ex:"Today I want to read English. I need to work.",need:null,unlock:null}
 ];
+function unlockedPrompts(){return LOOP_PROMPTS.filter(promptUnlocked);}
 let loopPromptIdx=Math.floor(Math.random()*LOOP_PROMPTS.length);
 function loopAddDays(ymd,n){
 const a=txt(ymd).split("-").map(Number),d=new Date(a[0],a[1]-1,a[2]);
@@ -356,25 +477,47 @@ l.append(r);
 }
 function renderLoopPrompt(){
 const e=$("loopPrompt");if(!e)return;
-const p=LOOP_PROMPTS[loopPromptIdx];
-e.replaceChildren(E("div","cn",p.cn),E("div","","关键词："+p.kw.join(" · ")));
+const pool=unlockedPrompts();
+const g=$("loopGateInfo");if(g)g.textContent=`已解锁 ${pool.length} 题（只用你学过的句型）· 锁定 ${LOOP_PROMPTS.length-pool.length} 题（过去时题，句乐部第 13–14 课真过后解锁）· 当前已真过 ${passedLessons()} 课`;
+if(!pool.length){e.replaceChildren(E("div","cn","暂无已解锁题"));return;}
+if(loopPromptIdx>=pool.length)loopPromptIdx=0;
+const p=pool[loopPromptIdx];
+e.replaceChildren(E("div","cn",p.cn),E("div","","关键词："+arr(p.kw).join(" · ")),
+p.frame?E("div","frame","句架（照着替换就能说）："+p.frame):E("div",""),
+p.ex?E("div","ex","例句："+p.ex):E("div",""),E("div","","这个句型在你的输入材料里已出现约 "+formCount(p)+" 次（≥3 次才出产出题）"));
+}
+function addStuck(text){
+text=txt(text).trim();if(!text)return;
+if(!s.stuckWords.some(x=>txt(x.text)===text))s.stuckWords.push({text,day:date()});
+save();renderStuckList();
+}
+function renderStuckList(){
+const l=$("stuckList");if(!l)return;l.replaceChildren();
+l.append(E("h3","",`卡住登记 · 需求清单（共 ${s.stuckWords.length} 条）`));
+if(!s.stuckWords.length){l.append(E("p","","还没有登记。想说却说不出的词，记在这里——它就是你下一阶段要学的东西，不是错。"));return;}
+s.stuckWords.forEach((x,i)=>{
+const r=E("div","");r.append(E("span","",x.text+" "),E("span","badge",x.day),B("删除",()=>{s.stuckWords.splice(i,1);save();renderStuckList();}));
+l.append(r);
+});
 }
 function initLoop(){
-renderLoopPrompt();renderLoopDue();renderLoopSaved();
+renderLoopPrompt();renderLoopDue();renderLoopSaved();renderStuckList();
 on("loopNewPrompt",()=>{
-loopPromptIdx=(loopPromptIdx+1+Math.floor(Math.random()*(LOOP_PROMPTS.length-1)))%LOOP_PROMPTS.length;renderLoopPrompt();
+const pool=unlockedPrompts();if(pool.length<2)return;
+loopPromptIdx=(loopPromptIdx+1+Math.floor(Math.random()*(pool.length-1)))%pool.length;renderLoopPrompt();
 });
 initRecorder({btn:"loopRecBtn",play:"loopPlayBtn",state:"loopRecState",label:"开始录音"});
 on("loopSaveTranscript",()=>{
 const t=$("loopTranscript"),e=$("loopStuck");
 s.loopLast={transcript:t?txt(t.value):"",stuck:e?txt(e.value):"",day:date()};
-save();set("loopTranscriptState","已保存 ✓ 对照录音改完第 ④ 步的重点错，再去第 ⑤ 步重说一遍。");
+if(e&&e.value.trim())addStuck(e.value.trim());
+save();set("loopTranscriptState","已保存 ✓ 卡住的词已登记进需求清单。对照录音改完第 ④ 步的重点错，再去第 ⑤ 步重说一遍。");
 });
 on("loopSaveSentence",()=>{
 const e=$("loopSentence"),t=e&&e.value.trim();if(!t)return;
 s.loop.push({text:t,added:date(),stage:0,done:false});save();e.value="";
 set("loopSentenceState","已存入 ✓ 明天会提醒你复述这一句。");
-renderLoopDue();renderLoopSaved();markDone("output",18);
+renderLoopDue();renderLoopSaved();markDone("output",15);
 });
 if(s.loopLast.day===date()){
 const t=$("loopTranscript"),e=$("loopStuck");
@@ -581,6 +724,12 @@ update();
 p2Timer=setInterval(update,1000);
 }
 function renderSpeaking(){
+if(!stage3Unlocked()){
+[["p1List","Part 1 高频题 12 题（B2 范文）"],["p2List","Part 2 话题卡 6 张"],["p3List","Part 3 示例 4 题"]].forEach(([id,label])=>{
+const el=$(id);if(el){el.replaceChildren();el.append(E("p","",label+" · 阶段锁：阶段三（句乐部第 48 课起）解锁，当前已真过 "+passedLessons()+" 课。"));}
+});
+return;
+}
 const p1=$("p1List");
 if(p1){
 p1.replaceChildren();
@@ -632,6 +781,11 @@ p3.append(row);
 }
 }
 function renderWriting(){
+if(!stage3Unlocked()){
+const list0=$("writingList");if(list0){list0.replaceChildren();list0.append(E("p","","写作句型 20 条 · 阶段锁：阶段三（句乐部第 48 课起）解锁，当前已真过 "+passedLessons()+" 课。阶段二先练“写→改→重写”回路（见首页排期）。"));}
+const t0=$("linkerTable");if(t0)t0.replaceChildren();
+return;
+}
 const list=$("writingList");
 if(list){
 list.replaceChildren();
@@ -663,24 +817,62 @@ table.append(row);
 });
 }
 }
+function renderSelfTest(){
+const el=$("selfTestCard");if(!el)return;el.replaceChildren();
+const unseen=ps.filter(p=>!s.openedPassages.includes(p.id)&&!obj(s.passageQuiz[p.id]).total);
+const wideFirst=unseen.find(p=>(p.track||"core")==="wide")||unseen[0];
+el.append(E("p","",`每周一次：用一篇没学过的同级短文自测。${unseen.length?`还有 ${unseen.length} 篇没打开过。`:"短文都打开过了，用最久没答的一篇复测。"}`));
+if(wideFirst)el.append(B("开始本周陌生材料自测",()=>{
+const r=$("passageReader");openPassage(wideFirst);
+const qb=r&&r.querySelector(".quizBox");if(qb){renderQuiz(wideFirst,qb,true);}
+const sec=$("sec-input");if(sec)sec.scrollIntoView({behavior:"smooth"});
+}));
+const cefr=(window.DATA4&&arr(window.DATA4.cefrA2).length)?arr(window.DATA4.cefrA2):["我能用简单句子介绍我的家人","我能问价格并听懂简单的回答","我能说我每天做的事","我能说我喜欢和不喜欢的东西","我能听懂很慢、很清楚的日常短句","我能读懂简单的短文并找到主要信息","我能写几句简单的话介绍自己","我能用过去时说昨天做的事（学到第 13 课后）"];
+el.append(E("h3","","CEFR A2 自查（每 4–6 周过一遍，勾选你不看材料、独立能做到的）"));
+const cc=obj(s.cefrCheck);const cset=new Set(arr(cc.items).map(Number));
+cefr.forEach((t,i)=>{
+const lab=E("label","checkItem");const cb=document.createElement("input");cb.type="checkbox";cb.checked=cset.has(i);
+cb.addEventListener("change",()=>{const st=new Set(arr(obj(s.cefrCheck).items).map(Number));if(cb.checked)st.add(i);else st.delete(i);s.cefrCheck={day:date(),items:[...st]};save();});
+lab.append(cb,E("span","",t));el.append(lab);
+});
+const warns=(window.DATA4&&arr(window.DATA4.selfcheck).length)?arr(window.DATA4.selfcheck):["熟句子全对，但换一篇没学过的同级短文就看不懂主要意思","单词卡越学越多，但新短文的理解题分数不涨","看得懂的句子，听的时候听不出来","改过的错，下次同类题还犯","只能照着例句说，换一个词就说不出来","一周里新课学了不少，但旧课抽测开始掉链子"];
+el.append(E("h3","","学歪预警清单（每周自测时过一遍）"));
+const sc=obj(s.selfCheck);const sset=new Set(arr(sc.items).map(Number));let anyWarn=false;
+warns.forEach((t,i)=>{
+const lab=E("label","checkItem");const cb=document.createElement("input");cb.type="checkbox";cb.checked=sset.has(i);if(cb.checked)anyWarn=true;
+cb.addEventListener("change",()=>{const st=new Set(arr(obj(s.selfCheck).items).map(Number));if(cb.checked)st.add(i);else st.delete(i);s.selfCheck={day:date(),items:[...st]};save();renderSelfTest();});
+lab.append(cb,E("span","",t));el.append(lab);
+});
+if(anyWarn)el.append(E("p","warnNote","⚠ 勾中任一条：先停新课一周，只做旧课回收（句乐部旧课混抽 + 旧短文复答 + 延迟复述），下周再测一次。"));
+}
 function init(){
+if(window.AUDIO2){window.AUDIO=Object.assign({},obj(window.AUDIO),obj(window.AUDIO2));}
 D=obj(window.DATA);D2=obj(window.DATA2);D3=obj(window.DATA3);ss=arr(D.sentences).filter(Boolean);ps=arr(D.passages).filter(Boolean);base=arr(D.chunks).filter(Boolean);
 tags=Object.assign({final:"词尾 -s/-ed",linking:"连读弱读",vowel:"长短元音",th:"/θ ð/"},obj(D2.tags));
 roll();save();renderToday();renderInput();makeQueue();renderSrs();renderOutput();initLoop();initShadow();initFlu();renderIpa();renderGrammar();
-makeIQueue();renderISrs();renderSpeaking();renderWriting();
+makeIQueue();renderISrs();renderSpeaking();renderWriting();renderSelfTest();
+on("loopReviewBtn",()=>{
+const f=$("loopFocus");
+s.reviewLog={day:date(),focus:f?txt(f.value):""};markDone("review",0);save();
+set("loopReviewState","今日复盘已记 ✓ 重点错："+(s.reviewLog.focus||"（在上面填了重点错更好）"));
+});
+on("lessonSetBtn",()=>{
+const inp=$("lessonSetInput");const v=inp?Math.max(0,Math.min(55,Math.floor(Number(inp.value)||0))):0;
+s.lessonSet=v;save();renderToday();renderLoopPrompt();renderISrs();renderSpeaking();renderWriting();
+});
 on("addChunkBtn",()=>{
 const c=$("newChunk"),e=$("newChunkEx");
 if(addChunk(c&&c.value,e&&e.value)){if(c)c.value="";if(e)e.value="";}
 });
 on("stuckAddBtn",()=>{
-const e=$("stuckInput");if(e&&addChunk(e.value,""))e.value="";
+const e=$("stuckInput");if(e&&e.value.trim()){addStuck(e.value.trim());if(addChunk(e.value,""))e.value="";}
 });
 on("errAddBtn",()=>{
 const e=$("errInput"),t=e&&e.value.trim();if(!t)return;
 if(s.errors.length>=3){window.alert("最多抓 3 个，先删掉一个");return;}
 s.errors.push(t);e.value="";save();renderErrors();
 });
-initRecorder({btn:"outRecBtn",play:"outPlayBtn",state:"outRecState",label:"开始录音",done:()=>markDone("output",18)});
+initRecorder({btn:"outRecBtn",play:"outPlayBtn",state:"outRecState",label:"开始录音",done:()=>markDone("output",15)});
 setInterval(()=>{
 if(roll()){save();renderToday();makeQueue();renderSrs();renderOutput();}
 if(iRoll()){iSave();makeIQueue();renderISrs();}

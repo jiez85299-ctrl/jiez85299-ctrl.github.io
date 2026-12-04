@@ -1222,3 +1222,15 @@ nav.tabbar {
   width: 100%;
   margin: 4px 0 8px;
 }
+
+/* audit rebuild 2026-12-04 */
+.layerRow{display:flex;gap:.6em;padding:.35em 0;border-bottom:1px solid var(--line,#e6e8dc)}
+.layerRow strong{min-width:5.5em}
+.quizBox{margin-top:1em;padding-top:.6em;border-top:1px dashed var(--line,#ccc)}
+.quizQ{margin:.6em 0}
+.quizQ button{margin:.15em .3em .15em 0}
+.quizQ button.picked{outline:2px solid #0B6655;font-weight:700}
+.checkItem{display:flex;gap:.5em;align-items:flex-start;margin:.35em 0}
+.warnNote{color:#b3261e;font-weight:600}
+.frame{font-weight:600}
+#lessonSetInput{padding:.3em}

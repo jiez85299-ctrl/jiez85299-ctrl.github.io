@@ -7,7 +7,6 @@
 <meta name="description" content="Emily 的专属英语学习工具：冲雅思 6.5 保底、7.0 冲刺">
 <meta name="theme-color" content="#0B6655">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -30,8 +29,8 @@
 <section class="card hero">
 <h1>今天也要稳稳走</h1>
 <p>目标：雅思 6.5 保底 · 7.0 冲刺</p>
-<p>Emily，记录你的累计指导学习进度</p>
-<div class="progress" aria-label="累计指导学习进度"><div id="hoursBar"></div></div>
+<p>Emily，这里记的是投入时长；学没学会看首页的四层记录</p>
+<div class="progress" aria-label="累计投入时长（只记投入，不代表学会）"><div id="hoursBar"></div></div>
 <p id="hoursText" aria-live="polite"></p>
 <small>锚点：A1 ≈ 雅思 2.5–3.0 · A1+ ≈ 3.5–4.0 · A2 ≈ 4.0–4.5 · B1 ≈ 4.5–5.5 · B2 ≈ 5.5–6.5 · C1 ≈ 7.0+。你现在是 A1+，在 A2 门槛上还没站稳，先以 500 学时为检查点，到时重测 CEFR 和四项再定下一步——不赶路，稳稳走。</small>
 </section>
@@ -76,42 +75,80 @@
 </section>
 
 <section id="today" class="card" aria-labelledby="todayTitle">
-<h2 id="todayTitle">今日闭环（60 分钟 · 新版）</h2>
+<h2 id="todayTitle">今日闭环（60 分钟 · 审计重推版）</h2>
 <ol class="steps">
 <li class="step-card">
 <h3>① 单词 + 语块 · 10 分钟</h3>
-<p>先过语块（约 4 分钟）：点下面按钮去词块页，到期复习先清，新语块每天最多 5 张，整块记住、开口直接用。再去单词工具学新词 5–10 个（约 6 分钟，复习没清完就不开新词）。</p>
+<p>到期复习优先。单词工具先出「本课优先」词（你当前句乐部课里在用的词，如第 1 课的 need / food / today），语块在下面词块页过。两边新卡合并上限 10 个/天，复习没清完不开新词。</p>
 <span id="st-srs" role="status">待完成</span>
 <a class="button" href="#sec-srs">去词块复习</a>
 </li>
 <li class="step-card">
-<h3>② 句乐部 · 20 分钟 · 当前主攻</h3>
-<p>顺序刷课、不跳课；自测只看中文先说后写，每课过关要过三关：原句提取＋变体迁移＋延迟复测。</p>
+<h3>② 句乐部 · 15 分钟 · 当前主攻（脊柱）</h3>
+<p>顺序刷课、不跳课；自测只看中文先说后写，每课过关三关：原句提取＋变体迁移＋延迟复测。其他三块的内容都跟着这一课的句型走。</p>
 <span role="status">在句乐部工具里单独完成</span>
-<a class="button" href="#sec-input">去跟读输入</a>
+<a class="button" href="julebu/">去句乐部</a>
 </li>
 <li class="step-card">
-<h3>③ 分级听读 · 12 分钟（今日输入）</h3>
-<p>不暂停、不查词，先听/读懂大意，95% 能懂才对；材料太难就降一级。</p>
+<h3>③ 分级听读 · 20 分钟（今日输入）</h3>
+<p>精学轨只用已学句型；泛听读轨可超前一级、只抓大意。每篇带理解题：先答题、后看答案，答对（≥2/3）才算完成——播完只记投入，不算学会。</p>
 <span id="st-input" role="status">待完成</span>
 <a class="button" href="#sec-input">去今日输入</a>
 </li>
 <li class="step-card">
-<h3>④ 开口闭环 · 18 分钟</h3>
-<p>无提示先说 → 录音 → 自我转录 → 只改 1–3 个 → 重新表达，跟读不能替代自主表达。</p>
+<h3>④ 开口闭环 · 15 分钟</h3>
+<p>只出已解锁的题（学过的句型、且在输入里出现 ≥3 次），每题带句架和例句。无提示先说 → 录音 → 自我转录 → 只改 1–3 个 → 重新表达。这 15 分钟的最后约 3 分钟留给复盘（下一步）。想说说不出的词，用「卡住登记」记下来。</p>
 <span id="st-output" role="status">待完成</span>
 <a class="button" href="#sec-loop">去开口闭环</a>
 </li>
 <li class="step-card">
+<h3>⑤ 收尾复盘 · 约 3 分钟（在开口的 15 分钟内）</h3>
+<p>把今天的重点错（只抓 1–3 个）写进错误日志：错在哪、下次怎么不错。复盘不是第 6 件事，是开口段的收尾；在开口闭环第 ④ 步写完重点错后点「完成今日复盘」。</p>
+<span id="st-review" role="status">待复盘</span>
+<a class="button" href="#sec-loop">去复盘</a>
+</li>
+<li class="step-card">
 <h3>错点专练 · 穿插在第 ④ 步里</h3>
-<p>实测的三个 A2 漏洞做成口头小练，慢速拆读 + 正常速各读几遍，弱读的 to 别怕，靠语法把它找回来。</p>
+<p>实测的三个 A2 漏洞做成口头小练，在跟读页的『实测错点专练』里，慢速拆读 + 正常速各读几遍。</p>
 <span id="st-focus" role="status">待完成</span>
 <a class="button" href="#sec-fix">去专练</a>
 </li>
 </ol>
-<p>只剩 20 分钟的日子：单词复习 8 分（不开新词）＋ 句乐部自测或开口 12 分——最弱的开口不断线，欠账不补、不断档最重要。</p>
-<p>周二 / 周四：开口闭环的后半段换成微写作 40–60 词（题目轮换：我的日常 / 昨天做了什么 / 我喜欢的食物 / 为什么学英语），写完只改 1–3 处再读一遍。</p>
-<p>每周一次陌生材料自测：没学过的短音频 + 短文 + 陌生话题说 60 秒，只看这三项，不看刷课进度。</p>
+<p id="loadSummary" role="status"></p>
+<p>只剩 20 分钟的日子：单词复习 8 分（不开新词）＋ 句乐部自测或开口 12 分——欠账不补、不断档最重要；保命日不开新课。</p>
+<p>周二 / 周四：开口闭环后半段可换微写作（只用已学句型，题目轮换：我的日常 / 我喜欢的食物 / 为什么学英语 / 我今天的计划），写完只改 1–3 处再读一遍。</p>
+<p>每周一次陌生材料自测、每 4–6 周一次 CEFR 自查：入口在下面『每周自测』卡。</p>
+</section>
+
+<section class="card" id="sec-layers" aria-labelledby="layersTitle">
+<h2 id="layersTitle">四层记录 · 打卡和能力分开</h2>
+<div id="layersSummary"></div>
+<p>旧版把「点完/播完」记成完成，等于没尺子。新版四层分开记：投入只证明练过；独立表现看当次答对多少；延迟保持看隔天还行不行；陌生迁移看换新材料还能不能用。</p>
+</section>
+
+<section class="card" id="sec-lesson" aria-labelledby="lessonTitle">
+<h2 id="lessonTitle">当前主线课（脊柱）</h2>
+<div id="lessonCard"></div>
+<label for="lessonSetInput">手动设置：我已真过句乐部第</label>
+<input id="lessonSetInput" type="number" min="0" max="55" inputmode="numeric" style="width:4.5em"> 课
+<button id="lessonSetBtn" type="button">保存设置</button>
+<p id="lessonSetNote"></p>
+</section>
+
+<section class="card" id="sec-selftest" aria-labelledby="selfTestTitle">
+<h2 id="selfTestTitle">每周自测 · 学歪预警</h2>
+<div id="selfTestCard"></div>
+</section>
+
+<section class="card" id="sec-stage2plan" aria-labelledby="stage2PlanTitle">
+<h2 id="stage2PlanTitle">阶段二排期（先占位，不提前练）</h2>
+<ul>
+<li>听力微技能：数字 / 日期 / 拼写 / 改口信息——阶段二（句乐部 23 课起）开启</li>
+<li>写作回路：写 → 改 → 重写同一篇——阶段二开启，先从 3–5 句真话起步</li>
+<li>口语问答互动：听懂提问 → 回答 → 追问——阶段二开启</li>
+<li>雅思货架（语块 48 / P1 / P2 / P3 / 写作句型）：阶段三（句乐部第 48 课起）解锁</li>
+</ul>
+<p>现在硬练这些只会先考后教；排期写在这里，是为了到时候一定补，不是现在就上。</p>
 </section>
 
 <p class="footNote">地基打牢 → 雅思词块、口语、写作三线并进 · 不承诺分数，只走稳每一步</p>
@@ -119,8 +156,8 @@
 
 <section class="tabPanel" id="panel-shadow" data-panel="shadow" hidden>
 <section id="sec-today-input" class="card" aria-labelledby="todayInputTitle">
-<h2 id="todayInputTitle">今日输入 · 分级听读 12 分钟</h2>
-<p>意义聚焦输入：不暂停、不查词，先听 / 读懂大意，95% 能懂才对；一段听不懂大意说明材料太难，降一级再听。</p>
+<h2 id="todayInputTitle">今日输入 · 分级听读 20 分钟</h2>
+<p>意义聚焦输入：先听 / 读懂大意。精学轨只用已学句型；泛听读轨可超前一级，只抓大意、不考产出。一段完全听不懂大意，说明材料太难，降一级再听。每篇做完答理解题，先答后看，答对才算完成。</p>
 <p>用下面「输入 · 分级听读」里的分级短文和新概念课文：先整篇听一遍，再读一遍，最后挑一句跟读收尾。</p>
 <p>课文句全部为原版录音；变式练习句为合成音，已单独分组标明。</p>
 <a class="button" href="#sec-input">去分级听读材料</a>
@@ -128,7 +165,7 @@
 
 <section id="sec-input" class="card" aria-labelledby="inputTitle">
 <h2 id="inputTitle">阶段一 · 地基 | 输入 · 分级听读</h2>
-<p>材料要大致全懂，读+听同步</p>
+<p>材料要大致全懂，读+听同步；完成以理解题答对为准，不以播完为准</p>
 <h3>新概念第一册（地基材料之一，服务于雅思长线）</h3>
 <div id="nceList"></div>
 <h3>分级短文</h3>
@@ -235,8 +272,8 @@
 </section>
 
 <section id="sec-isrs" class="card" aria-labelledby="iSrsTitle">
-<h2 id="iSrsTitle">阶段二 · 核心 | 雅思词块 SRS</h2>
-<p>学术高频词块 + 8 大话题词块包，共 48 张，与地基词块分开复习、分开计数。</p>
+<h2 id="iSrsTitle">阶段三 · 雅思词块 SRS（阶段锁）</h2>
+<p>学术高频词块 + 8 大话题词块包，共 48 张。阶段三（句乐部第 48 课起）解锁；未解锁时只显示目录。</p>
 <p id="iSrsStats" aria-live="polite"></p>
 <div id="iSrsCard" aria-label="当前雅思词块卡片"></div>
 <div id="iSrsBtns" aria-label="雅思词块复习操作"></div>
@@ -251,7 +288,8 @@
 <div id="loopDueList" aria-label="到期的延迟复述句"></div>
 
 <h3>① 无提示表达</h3>
-<p>只看中文情境和关键词，不看英文答案。先开口说，再往下走。</p>
+<p>只看中文情境，先开口说，再往下走。题面给了句架和例句——那是你学过的句型，替换关键词就能说；没学过的题不会出现。</p>
+<p id="loopGateInfo" role="status"></p>
 <div id="loopPrompt" aria-label="当前中文情境题"></div>
 <button id="loopNewPrompt" type="button">换一题</button>
 
@@ -268,6 +306,7 @@
 <label for="loopStuck">卡住的中文词（当时想说却说不出的）</label>
 <input id="loopStuck" type="text" placeholder="例如：加班、洗澡水、楼下" autocomplete="off">
 <button id="loopSaveTranscript" type="button">保存转录</button>
+<div id="stuckList" aria-label="卡住登记需求清单"></div>
 <span id="loopTranscriptState" role="status"></span>
 
 <h3>④ 对照纠错 · 本轮只改 1–3 个</h3>
@@ -279,6 +318,8 @@
 </ul>
 <label for="loopFocus">本轮重点错（只写 1–3 个）</label>
 <input id="loopFocus" type="text" placeholder="例如：过去式忘了变；词尾 -ed 吞掉" autocomplete="off">
+<button id="loopReviewBtn" type="button">完成今日复盘（重点错写进错误日志）</button>
+<span id="loopReviewState" role="status"></span>
 
 <h3>⑤ 重新表达 · 再录一遍，并存一句延迟复述</h3>
 <p>关掉答案，用刚改好的说法把同一题再说一遍（可复用上面的录音按钮）。</p>
@@ -290,9 +331,8 @@
 </section>
 
 <section id="sec-speaking" class="card" aria-labelledby="speakingTitle">
-<h2 id="speakingTitle">阶段二 · 核心 | 口语题库</h2>
-<p>Part 1 练反应、Part 2 练成段表达、Part 3 练深入讨论。</p>
-<p>这是阶段二的主攻内容，现在只在每日第 ④ 步开口闭环里穿插，不抢句乐部的进度。</p>
+<h2 id="speakingTitle">阶段三 · 口语题库（阶段锁）</h2>
+<p>Part 1 练反应、Part 2 练成段表达、Part 3 练深入讨论。阶段三（句乐部第 48 课起）解锁；未解锁时只显示目录。</p>
 <h3>Part 1 高频题（每题 2 句 6.5–7 分档范文，可跟读）</h3>
 <div id="p1List"></div>
 <h3>Part 2 话题卡（1 分钟准备 + 2 分钟讲述，可录音回放）</h3>
@@ -328,9 +368,8 @@
 
 <section class="tabPanel" id="panel-writing" data-panel="writing" hidden>
 <section id="sec-writing" class="card" aria-labelledby="writingTitle">
-<h2 id="writingTitle">阶段二 · 核心 | 写作句型库</h2>
-<p>先把句型说顺，再往作文里搬。</p>
-<p>阶段二再主攻，现在隔天穿插、先把句型说顺即可。</p>
+<h2 id="writingTitle">阶段三 · 写作句型库（阶段锁）</h2>
+<p>先把句型说顺，再往作文里搬。阶段三（句乐部第 48 课起）解锁；未解锁时只显示目录。</p>
 <div id="writingList"></div>
 <h3>衔接词速查</h3>
 <div id="linkerTable"></div>
@@ -381,7 +420,9 @@
 <script src="data.js"></script>
 <script src="data2.js"></script>
 <script src="data3.js"></script>
+<script src="data4.js"></script>
 <script src="audio_map.js"></script>
+<script src="data_audio2.js"></script>
 <script src="app.js"></script>
 <script src="tabs.js"></script>
 <script>
