@@ -1,29 +1,29 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light dark;
 
-  --bg: #0B0D14;
-  --surface: #141824;
-  --surface-2: #1B2030;
-  --ink: #EEF0F8;
-  --ink-2: #A7AEC4;
-  --ink-3: #8F97B3;
-  --line: #272D42;
+  --bg: #F2F2F7;
+  --surface: #FFFFFF;
+  --surface-2: #F2F2F7;
+  --ink: #1C1C1E;
+  --ink-2: #76767B;
+  --ink-3: #8E8E93;
+  --line: #D1D1D6;
 
-  --brand: #C6FF3D;
-  --brand-dark: #D9FF7A;
-  --brand-soft: #212B12;
+  --brand: #007AFF;
+  --brand-dark: #0066D6;
+  --brand-soft: #E5F0FF;
 
-  --accent: #FF5FA2;
-  --accent-dark: #FFB1D1;
-  --accent-soft: #33182A;
+  --accent: #34C759;
+  --accent-dark: #1F7A38;
+  --accent-soft: #E2F7E8;
 
-  --warn-bg: #33231A;
-  --warn: #FFB08A;
+  --warn-bg: #FFF4D6;
+  --warn: #8A5A00;
 
   --radius: 18px;
   --radius-s: 13px;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .35),
-    0 10px 30px rgba(0, 0, 0, .35);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .05),
+    0 10px 30px rgba(0, 0, 0, .06);
 
   --font-zh: -apple-system, BlinkMacSystemFont, "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -31,24 +31,24 @@
   --font-ipa: "Charis SIL", "Lucida Sans Unicode", Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
-  --progress-track: #272D42;
-  --stage-dot-border: #39415E;
-  --brand-line: #44551F;
-  --button-line: #39415E;
-  --disabled-bg: #232838;
-  --disabled-ink: #6E7590;
-  --placeholder: #69708C;
-  --line-dashed: #232A3F;
-  --tag-bg: #1B2030;
-  --grammar-bg: #1D1B33;
-  --grammar-line: #2E2A55;
-  --error-ink: #FF9D7A;
+  --progress-track: #E9E9EC;
+  --stage-dot-border: #C7C7CC;
+  --brand-line: #B9D7FA;
+  --button-line: #D1D1D6;
+  --disabled-bg: #E9E9EC;
+  --disabled-ink: #A1A1A6;
+  --placeholder: #8E8E93;
+  --line-dashed: #E5E5EA;
+  --tag-bg: #F2F2F7;
+  --grammar-bg: #F3EEFC;
+  --grammar-line: #DDD3F5;
+  --error-ink: #D70015;
 
-  --appbar-bg: rgba(11, 13, 20, .85);
-  --tabbar-bg: rgba(20, 24, 36, .92);
-  --dismiss-bg: rgba(20, 24, 36, .7);
-  --focus-ring: rgba(198, 255, 61, .45);
-  --input-focus-ring: rgba(198, 255, 61, .22);
+  --appbar-bg: rgba(242, 242, 247, .82);
+  --tabbar-bg: rgba(249, 249, 249, .88);
+  --dismiss-bg: rgba(255, 255, 255, .65);
+  --focus-ring: rgba(0, 122, 255, .4);
+  --input-focus-ring: rgba(0, 122, 255, .18);
 
   --content-width: 720px;
   --appbar-height: 52px;
@@ -1224,13 +1224,56 @@ nav.tabbar {
 }
 
 /* audit rebuild 2026-12-04 */
-.layerRow{display:flex;gap:.6em;padding:.35em 0;border-bottom:1px solid var(--line,#272D42)}
+.layerRow{display:flex;gap:.6em;padding:.35em 0;border-bottom:1px solid var(--line,#D1D1D6)}
 .layerRow strong{min-width:5.5em}
-.quizBox{margin-top:1em;padding-top:.6em;border-top:1px dashed var(--line,#272D42)}
+.quizBox{margin-top:1em;padding-top:.6em;border-top:1px dashed var(--line,#D1D1D6)}
 .quizQ{margin:.6em 0}
 .quizQ button{margin:.15em .3em .15em 0}
-.quizQ button.picked{outline:2px solid #C6FF3D;font-weight:700}
+.quizQ button.picked{outline:2px solid #007AFF;font-weight:700}
 .checkItem{display:flex;gap:.5em;align-items:flex-start;margin:.35em 0}
-.warnNote{color:#FF7A6B;font-weight:600}
+.warnNote{color:var(--error-ink);font-weight:600}
 .frame{font-weight:600}
 #lessonSetInput{padding:.3em}
+
+/* --- 苹果风深色模式（2026-12-05，跟随系统 prefers-color-scheme） --- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #1C1C1E;
+    --surface-2: #2C2C2E;
+    --ink: #FFFFFF;
+    --ink-2: #A1A1A6;
+    --ink-3: #8E8E93;
+    --line: #38383A;
+    --brand: #0A84FF;
+    --brand-dark: #7AB8FF;
+    --brand-soft: #0A2A4A;
+    --brand-line: #1C4E79;
+    --accent: #30D158;
+    --accent-dark: #7EE2A0;
+    --accent-soft: #14301B;
+    --warn-bg: #33240E;
+    --warn: #FFCC66;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .4);
+    --progress-track: #2C2C2E;
+    --stage-dot-border: #48484A;
+    --button-line: #48484A;
+    --disabled-bg: #2C2C2E;
+    --disabled-ink: #636366;
+    --placeholder: #8E8E93;
+    --line-dashed: #38383A;
+    --tag-bg: #2C2C2E;
+    --grammar-bg: #241A38;
+    --grammar-line: #3D2E5C;
+    --error-ink: #FF6961;
+    --appbar-bg: rgba(0, 0, 0, .75);
+    --tabbar-bg: rgba(28, 28, 30, .85);
+    --dismiss-bg: rgba(28, 28, 30, .7);
+    --focus-ring: rgba(10, 132, 255, .5);
+    --input-focus-ring: rgba(10, 132, 255, .25);
+  }
+  button, a.button, .btn { color: #FFFFFF; }
+  .brandMark { color: #FFFFFF; }
+  a.button:not([aria-disabled="true"]):hover, .btn:not(:disabled):not([aria-disabled="true"]):hover { background: #0066CC; }
+  button.ghost, a.button.ghost, .btn.ghost { color: var(--brand-dark); }
+}
