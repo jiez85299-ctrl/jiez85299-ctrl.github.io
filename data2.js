@@ -81,5 +81,30 @@ grammar:[
 {title:"过去完成时：过去的更早一步",point:"讲过去的两件事，较早完成的那件用 had + 过去分词，较晚的那件用一般过去时，常用 before 把它们连起来。",ex:"She had finished her homework before she went out to play.",note:"中文常靠早就……了和语序交代先后，英语可以用 had 标出过去之前已经完成的事。要练习这个先后关系，就别把两件事都用一般过去时平铺出来。",lesson:53},
 {title:"完成时被动：已经被……了",point:"has/have been + 过去分词表示已经被……了，had been + 过去分词表示在过去某时之前已经被……了，这是完成时和被动的组合。",ex:"The problem has been solved. / The problem had been solved by him.",note:"中文一句已经被解决了，英语要把 have/has（过去用 had）、been、过去分词三个零件都放齐，不能漏掉 been。用 had been 时，要有上下文交代过去的那个时间。",lesson:55}
 ],
+pos:[
+{title: "句子骨架", abbr: "", point: "先找“谁/什么”，再找“做什么或是什么”：I 是谁，like 是做什么，food 是什么东西。英语句子至少要有“谁/什么 + 动词”，漏掉动词时句子就站不稳。", ex: "[I] [like] the [food].", note: "漏掉 is 或其他动词，是句子常常说不完整的原因。"},
+{title: "名词：给东西起的名字", abbr: "n.", point: "能放在 the 后面、能回答“什么东西/谁”的词，就先认作名词；food、book 都是东西的名字。", ex: "I like the [food]. / I need a [book].", note: "中文常不说“一个”或“那个”，英语名词前常要有 a 或 the 这样的词，别漏掉。"},
+{title: "动词：做什么或是什么", abbr: "v.", point: "能接在 I 后面说“我……”的词，先认作动词：like、want、eat、do 都是。以后加 s、加 ing、变过去式这些变化都落在动词上，所以先找动词最重要。", ex: "I [like] the food. / I want to [eat] the food.", note: "to 不能顶替后面的动词；想说“我想吃”，要把 eat 留着。"},
+{title: "形容词：说说是什么样", abbr: "adj.", point: "形容词描绘名词“是什么样”，常放在名词前面或 is 后面。", ex: "It is a [good] book. / It is [good].", note: "good 说的是 it 怎么样，不是它做了什么。"},
+{title: "副词：动作何时、多久", abbr: "adv.", point: "副词描绘动作怎么做、何时或多久；找动作旁边的“怎么、什么时候、多久”时，可以留意它。now、today、soon 常放句尾。", ex: "I need to do it [now]. / I need to do it [today].", note: "中文常把“现在、今天”放句首，英语里这类时间词多放句尾。"},
+{title: "代词：名字的小替身", abbr: "pron.", point: "不想重复名字时，就用 I、you、he、she、it、we、they、me、him 这类小替身；it 常用来替东西。", ex: "I like [it]. / I have to do [it].", note: "中文常能省掉主语，英语句子里的 I、it 这类词别轻易漏掉。"},
+{title: "冠词 a / an / the：名词前的小标签", abbr: "det.", point: "a/an 像“一个（随便哪个）”，the 像“那个（双方都知道的）”；单词卡里它们归在 det. 限定词里。", ex: "[a] book / [the] food", note: "中文没有这个东西，所以最容易漏；英语名词前通常要带冠词或它的同类。"},
+{title: "介词：站在名词前面的小词", abbr: "prep.", point: "介词是站在名词前面的小词，说位置、时间和方向，比如 in 是「在……里、在……时候」。它自己没什么内容，要连着后面的名词一起看。", ex: "[in] the morning", note: "to 有两个身份：跟动词时是连接用的（want to eat），跟名词时才是介词（to the shop，后面课会学），先认脸熟即可。"},
+{title: "连词：把两块内容接起来", abbr: "conj.", point: "and、because、but 像胶水，把两块内容接起来；看到它们，就看看前后接了什么。", ex: "I need it [because] it is important.", note: "because 能把原因接在前面的内容后面。"},
+{title: "数词与感叹词：先认脸", abbr: "num. / int.", point: "num. 是数字词，int. 是脱口而出的一声；单词卡上见到能对上号就行。", ex: "[one] / [oh]", note: "这张是认脸卡，不用专门练。"},
+{title: "缩写总表＋一词多性", abbr: "", point: "n. 是名词，v. 是动词，adj. 是形容词，adv. 是副词，pron. 是代词，prep. 是介词，conj. 是连词，det. 是限定词（a、the、my 这类站在名词前的小词），num. 是数词，int. 是感叹词，phr. 是短语（几个词组成的一块）。", ex: "a [book] / the [book]", note: "同一个词在不同句子里可以换身份；单词卡上写 n./v.，就是它两种都能当，到时候看它在句中站的位置判断。"}
+],
+posQuiz:[
+{s: "I like the food.", q: "哪个词是动词？", a: "like"},
+{s: "I eat the food.", q: "哪个词是动词？", a: "eat"},
+{s: "It is good.", q: "哪个词是动词？", a: "is"},
+{s: "I like the food.", q: "哪个词是名词？", a: "food"},
+{s: "I need a book.", q: "哪个词是名词？", a: "book"},
+{s: "I want the book.", q: "哪个词是名词？", a: "book"},
+{s: "It is good.", q: "哪个词是形容词？", a: "good"},
+{s: "I am here.", q: "哪个词是代词？", a: "I"},
+{s: "I like the food.", q: "哪个词是冠词？", a: "the"},
+{s: "I need it because it is important.", q: "哪个词是连词？", a: "because"}
+],
 tags:{"final":"词尾 -s/-ed","linking":"连读弱读","vowel":"长短元音","th":"/θ ð/"}
 };

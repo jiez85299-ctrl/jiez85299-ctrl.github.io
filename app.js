@@ -696,6 +696,34 @@ c.append(row);
 });sec.append(cells);r.append(sec);
 });
 }
+function renderPOS(){
+const r=$("posCards");if(r){r.replaceChildren();
+arr(D2.pos).filter(Boolean).forEach(x=>{
+const c=E("article","gcard");
+const h=E("h3","",x.title);if(x.abbr)h.append(E("span","badge",x.abbr));
+c.append(h,E("p","point",x.point),E("p","ex",x.ex),E("p","note",x.note),B("读例句",()=>speak(txt(x.ex).replace(/[\[\]]/g,""),1)));
+r.append(c);});}
+const q=$("posQuiz");if(!q)return;q.replaceChildren();
+const items=arr(D2.posQuiz).filter(Boolean);if(!items.length)return;
+let idx=0,score=0;
+const head=E("p","note",""),box=E("div","");
+q.append(head,box);
+function draw(){
+box.replaceChildren();
+if(idx>=items.length){head.textContent="练完了："+score+" / "+items.length+" 题答对。错的词性回上面卡片再看一眼就行。";const again=B("再练一轮",()=>{idx=0;score=0;draw();});box.append(again);return;}
+const it=items[idx];
+head.textContent="第 "+(idx+1)+" / "+items.length+" 题 · 已答对 "+score;
+box.append(E("p","ex",it.s),E("p","point",it.q));
+const row=E("div","");
+txt(it.s).split(/\s+/).filter(Boolean).forEach(w=>{
+const clean=w.replace(/[^A-Za-z']/g,"");
+row.append(B(w,()=>{
+if(clean.toLowerCase()===txt(it.a).toLowerCase()){score++;idx++;draw();}
+else{head.textContent="不对，再想想："+it.q;}
+}));});
+box.append(row);}
+draw();
+}
 function renderGrammar(){
 const r=$("grammarCards");if(!r)return;r.replaceChildren();
 const passed=passedLessons();
@@ -854,7 +882,7 @@ if(window.AUDIO2){window.AUDIO=Object.assign({},obj(window.AUDIO),obj(window.AUD
 if(window.AUDIO_A1){window.AUDIO=Object.assign({},obj(window.AUDIO),obj(window.AUDIO_A1));}
 D=obj(window.DATA);D2=obj(window.DATA2);D3=obj(window.DATA3);ss=arr(D.sentences).filter(Boolean);ps=arr(D.passages).filter(Boolean);base=arr(D.chunks).filter(Boolean);
 tags=Object.assign({final:"词尾 -s/-ed",linking:"连读弱读",vowel:"长短元音",th:"/θ ð/"},obj(D2.tags));
-roll();save();renderToday();renderInput();makeQueue();renderSrs();renderOutput();initLoop();initShadow();initFlu();renderIpa();renderGrammar();
+roll();save();renderToday();renderInput();makeQueue();renderSrs();renderOutput();initLoop();initShadow();initFlu();renderIpa();renderPOS();renderGrammar();
 makeIQueue();renderISrs();renderSpeaking();renderWriting();renderSelfTest();
 on("loopReviewBtn",()=>{
 const f=$("loopFocus");
